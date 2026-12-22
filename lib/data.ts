@@ -270,3 +270,108 @@ export const PLAYBOOK = [
       "DistroKid Ultimate, single tous les 4–6 semaines par artiste, vendredi. Pitch Spotify for Artists ≥ 7 jours avant la sortie, SubmitHub/Groover sur curateurs « Hybrid AI+Human ».",
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/* News (contenu original TIVELA)                                     */
+/* ------------------------------------------------------------------ */
+
+export interface NewsItem {
+  slug: string;
+  title: string;
+  date: string; // affichage
+  year: string;
+  excerpt: string;
+  image: string;
+  body: string[];
+}
+
+export const NEWS: NewsItem[] = [
+  {
+    slug: "tivela-label-unveils-founding-roster",
+    title: "TIVELA LABEL Unveils Its Founding Roster of Six Artists",
+    date: "December 22, 2026",
+    year: "2026",
+    excerpt:
+      "Six original virtual artists across three strategic lines — Nostalgia, Volume and Growth — mark the first slate of the Casablanca-based AI-assisted music house.",
+    image: "/images/hero-studio.png",
+    body: [
+      "TIVELA LABEL today presents its founding roster: six original virtual artists — Odella June, Cassette Royale, Static Bloom, Embernorth, Malima and Nourbahja — each with a defined universe, a debut single already written and a clear lane strategy.",
+      "The roster is deliberately built across three lines. Nostalgia pairs retro soul and synth-funk with the audiences most loyal to catalog listening. Volume powers lofi and ambient lanes where consistent output compounds playlist surface. Growth positions afropop and Maghreb fusion where streaming rises fastest and virtual competition is thinnest.",
+      "Every artist follows the same production model: lyrics written by the TIVELA songwriting room, AI-assisted production under full DDEX credit disclosure, and human curation on every release decision. The first singles are scheduled for Q1 2027.",
+    ],
+  },
+  {
+    slug: "first-singles-scheduled-q1-2027",
+    title: "First Singles Scheduled for Q1 2027 Across All Three Lines",
+    date: "December 18, 2026",
+    year: "2026",
+    excerpt:
+      "Six debut singles enter final production, targeting a cadence of one release per artist every four to six weeks after launch.",
+    image: "/images/about-studio.png",
+    body: [
+      "TIVELA LABEL confirms its first release window: the six debut singles of the founding roster are scheduled for the first quarter of 2027, distributed globally on all major platforms.",
+      "Odella June's \u201cSlow Gold\u201d, Cassette Royale's \u201cElectric Boulevard\u201d, Static Bloom's \u201cRain on Tape\u201d, Embernorth's \u201cGlacier Letters\u201d, Malima's \u201cAccra Sunrise\u201d and Nourbahja's \u201cNuit de Casablanca\u201d will open the catalog.",
+      "After launch, the label moves to a steady cadence: one single per artist every four to six weeks, released on Fridays with Spotify for Artists pitching at least seven days ahead of each drop.",
+    ],
+  },
+  {
+    slug: "tivela-commits-full-ai-credit-disclosure",
+    title: "TIVELA Commits to Full AI-Credit Disclosure on Every Release",
+    date: "December 10, 2026",
+    year: "2026",
+    excerpt:
+      "The label adopts DDEX credit declarations on all tracks — stating exactly which parts of each song are AI-performed and which are human-written.",
+    image: "/images/odella-june.png",
+    body: [
+      "TIVELA LABEL announces a disclosure policy it considers non-negotiable: every release carries machine-readable DDEX credits declaring the role of AI in vocals, instrumentation, composition and post-production, alongside the human credits of the songwriting room.",
+      "The policy follows the direction taken by the major platforms, which in 2026 tightened monetization rules for fully-generated catalogs. TIVELA's position is simple: an honest catalog is a durable catalog.",
+      "Listeners deserve to know what they are listening to, and platform partners deserve partners who follow the rules. Both are conditions for a long-term business.",
+    ],
+  },
+  {
+    slug: "songwriting-room-opens-casablanca",
+    title: "The TIVELA Songwriting Room Opens in Casablanca",
+    date: "December 2, 2026",
+    year: "2026",
+    excerpt:
+      "The label's writing studio is now operational — every TIVELA song starts as a human-written lyric, melody idea and arrangement brief.",
+    image: "/images/nourbahja.png",
+    body: [
+      "TIVELA LABEL's songwriting room is officially operational in Casablanca. It is the heart of the house: every track in the catalog starts there as a human-written lyric and arrangement brief before any production begins.",
+      "The room writes in English, French and Darija, matching the three markets the roster addresses — global playlists for the nostalgia lines, and home-market releases for Nourbahja's Maghreb audience.",
+      "This is what separates AI-assisted from AI-generated: the words, the stories and the melodic intent are authored by people. The machines perform what the room imagines.",
+    ],
+  },
+  {
+    slug: "distrokid-ultimate-global-distribution",
+    title: "TIVELA LABEL Adopts DistroKid Ultimate for Global Distribution",
+    date: "November 28, 2026",
+    year: "2026",
+    excerpt:
+      "Unlimited multi-artist releases, YouTube Content ID and full commercial rights selected as the label's distribution backbone.",
+    image: "/images/malima.png",
+    body: [
+      "TIVELA LABEL has selected DistroKid Ultimate as its distribution backbone: unlimited releases across six artist accounts, YouTube Content ID on the full catalog, and full commercial rights on every master.",
+      "The choice anchors the volume strategy: the lofi and ambient lines plan two to three releases per month, which requires a flat-cost distribution model rather than per-release fees.",
+      "All masters and publishing shares remain owned by the label — distribution is a service, not a rights transfer.",
+    ],
+  },
+  {
+    slug: "why-we-build-artists-not-just-tracks",
+    title: "Why We Build Artists, Not Just Tracks",
+    date: "November 20, 2026",
+    year: "2026",
+    excerpt:
+      "A catalog of anonymous tracks earns once; artists with names, faces and stories earn playlists, followers and repeat listens.",
+    image: "/images/cassette-royale.png",
+    body: [
+      "The cheapest way to flood streaming platforms is to publish anonymous tracks. It is also the fastest way to earn nothing: anonymous catalogs do not get followed, saved or playlisted — they get skipped.",
+      "TIVELA builds artists instead: original personas with coherent universes, visual identities and stories. A listener who saves one Odella June single has a reason to look for the next one. That is the compounding effect the label is built around.",
+      "Six artists, three lines, one catalog that grows more valuable every quarter — because it belongs to names people remember.",
+    ],
+  },
+];
+
+export function getNews(slug: string): NewsItem | undefined {
+  return NEWS.find((n) => n.slug === slug);
+}

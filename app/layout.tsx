@@ -1,45 +1,39 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 
-const fraunces = Fraunces({
+const archivo = Archivo({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "TIVELA LABEL — House of Digital Artists",
+    default: "TIVELA LABEL — AI-Assisted Music House",
     template: "%s — TIVELA LABEL",
   },
   description:
-    "TIVELA LABEL is an AI-assisted music house: human-written songs, AI-crafted production, original virtual artists. Retro soul, synth-funk, lofi, ambient, afropop and Maghreb fusion — engineered for playlists, built to be loved.",
+    "TIVELA LABEL is an AI-assisted music house based in Morocco: human-written songs, AI-crafted production and six original virtual artists across retro soul, synth-funk, lofi, ambient, afropop and Maghreb fusion.",
   keywords: [
     "TIVELA",
-    "digital label",
+    "TIVELA LABEL",
+    "music label",
     "AI-assisted music",
     "virtual artists",
     "retro soul",
     "lofi",
     "afropop",
     "Maghreb fusion",
+    "Casablanca",
   ],
   openGraph: {
-    title: "TIVELA LABEL — House of Digital Artists",
+    title: "TIVELA LABEL — AI-Assisted Music House",
     description:
-      "Human-written songs. AI-crafted production. Original virtual artists across six universes.",
+      "Six original artists. Human-written songs. AI-assisted production. A catalog built to last.",
     type: "website",
+    siteName: "TIVELA LABEL",
   },
 };
 
@@ -47,12 +41,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
-      <body className="min-h-screen flex flex-col">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-      </body>
+    <html lang="en" className={archivo.variable}>
+      <body className="min-h-screen flex flex-col">{children}</body>
     </html>
   );
 }

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ADMIN_PATH } from "@/lib/auth";
+import { Logo } from "@/components/logo";
 
 export default function ConsoleLoginPage() {
   const router = useRouter();
@@ -36,23 +37,17 @@ export default function ConsoleLoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 -mt-16">
+    <div className="min-h-screen flex items-center justify-center px-6 bg-band">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/emblem.png"
-            alt="TIVELA"
-            className="w-14 h-14 mx-auto object-contain"
-          />
-          <p className="wordmark text-2xl font-semibold mt-4">TIVELA</p>
-          <p className="text-xs tracking-[0.35em] uppercase text-[#8f8f98] mt-2">
-            Studio · Accès privé
-          </p>
+        <div className="text-center mb-9">
+          <div className="flex justify-center">
+            <Logo />
+          </div>
+          <p className="eyebrow mt-5">Studio · Accès privé</p>
         </div>
 
-        <form onSubmit={onSubmit} className="card p-8">
-          <label className="block text-xs tracking-[0.18em] uppercase text-[#8f8f98]">
+        <form onSubmit={onSubmit} className="card p-9">
+          <label className="block text-[0.68rem] font-bold uppercase tracking-[0.18em] text-muted">
             Compte
           </label>
           <input
@@ -60,11 +55,11 @@ export default function ConsoleLoginPage() {
             value={user}
             onChange={(e) => setUser(e.target.value)}
             autoComplete="username"
-            className="mt-2 w-full bg-[#0b0b0d] border border-[rgba(201,162,39,0.25)] rounded-lg px-4 py-3 text-sm text-[#f2eee3] outline-none focus:border-[#c9a227] transition"
+            className="field mt-2"
             placeholder="Nom du compte"
           />
 
-          <label className="block text-xs tracking-[0.18em] uppercase text-[#8f8f98] mt-6">
+          <label className="block text-[0.68rem] font-bold uppercase tracking-[0.18em] text-muted mt-6">
             Code d&apos;accès
           </label>
           <input
@@ -72,23 +67,23 @@ export default function ConsoleLoginPage() {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             autoComplete="current-password"
-            className="mt-2 w-full bg-[#0b0b0d] border border-[rgba(201,162,39,0.25)] rounded-lg px-4 py-3 text-sm text-[#f2eee3] outline-none focus:border-[#c9a227] transition"
+            className="field mt-2"
             placeholder="••••••••••••••••"
           />
 
           {error && (
-            <p className="mt-4 text-sm text-[#ef4444]">{error}</p>
+            <p className="mt-4 text-sm text-accent font-medium">{error}</p>
           )}
 
           <button
             type="submit"
             disabled={loading}
-            className="mt-8 w-full py-3.5 rounded-full bg-gradient-to-r from-[#8f6f14] via-[#c9a227] to-[#8f6f14] text-[#141419] font-semibold text-sm tracking-wide hover:brightness-110 transition disabled:opacity-50"
+            className="btn w-full mt-8 disabled:opacity-50"
           >
             {loading ? "Connexion…" : "Entrer dans le studio"}
           </button>
 
-          <p className="mt-6 text-center text-xs text-[#8f8f98]">
+          <p className="mt-6 text-center text-xs text-faint">
             Console d&apos;opérations du label · accès réservé
           </p>
         </form>

@@ -1,17 +1,22 @@
 @import "tailwindcss";
 
+/* ============================================================
+   TIVELA LABEL — Design system (corporate label style)
+   Blanc / noir, accent rouge sobre, grotesque Archivo.
+   ============================================================ */
+
 @theme {
-  --color-ink: #0b0b0d;
-  --color-ink2: #101014;
-  --color-panel: #141419;
-  --color-panel2: #1a1a21;
-  --color-cream: #f2eee3;
-  --color-gold: #c9a227;
-  --color-goldlight: #e3c566;
-  --color-muted: #8f8f98;
-  --color-line: rgba(201, 162, 39, 0.16);
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --color-bg: #ffffff;
+  --color-ink: #000000;
+  --color-body: #1a1a1a;
+  --color-muted: #626262;
+  --color-faint: #9b9b9b;
+  --color-line: #e6e6e6;
+  --color-line2: #d6d6d6;
+  --color-band: #f6f6f6;
+  --color-accent: #d21f26;
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
@@ -19,69 +24,142 @@ html {
 }
 
 body {
-  background-color: var(--color-ink);
-  color: var(--color-cream);
+  background-color: var(--color-bg);
+  color: var(--color-body);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(201, 162, 39, 0.35);
+  background: #000;
   color: #fff;
 }
 
-/* ---------- signature utilities ---------- */
+/* ---------- typographie ---------- */
 
-.wordmark {
-  font-family: var(--font-display);
-  letter-spacing: 0.22em;
-  background: linear-gradient(105deg, #e9d9a0 0%, #c9a227 45%, #8f6f14 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.display-hero {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
 }
 
-.gold-rule {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.65), transparent);
+.eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--color-muted);
 }
 
-.card {
-  background: linear-gradient(180deg, rgba(26, 26, 33, 0.9), rgba(16, 16, 20, 0.92));
-  border: 1px solid rgba(201, 162, 39, 0.14);
-  border-radius: 14px;
-}
+/* ---------- boutons & liens ---------- */
 
-.card-hover {
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, box-shadow 0.45s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-4px);
-  border-color: rgba(201, 162, 39, 0.38);
-  box-shadow: 0 24px 48px -24px rgba(201, 162, 39, 0.25);
-}
-
-.tag {
+.btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.22rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 2.1rem;
+  background: #000;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
   text-transform: uppercase;
-  color: #d8c27a;
-  background: rgba(201, 162, 39, 0.09);
-  border: 1px solid rgba(201, 162, 39, 0.25);
+  letter-spacing: 0.16em;
+  border: 1px solid #000;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.btn:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
 }
 
-.link-gold {
-  color: #d8c27a;
-  transition: color 0.3s ease;
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 2.1rem;
+  background: transparent;
+  color: #000;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  border: 1px solid #000;
+  transition: background 0.25s ease, color 0.25s ease;
 }
-.link-gold:hover {
-  color: #e3c566;
+.btn-outline:hover {
+  background: #000;
+  color: #fff;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #000;
+  border-bottom: 2px solid #000;
+  padding-bottom: 0.35rem;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.link-arrow:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.nav-link {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #000;
+  transition: color 0.2s ease;
+}
+.nav-link:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- cartes & médias ---------- */
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.card-hover:hover {
+  border-color: #000;
+  transform: translateY(-3px);
+}
+
+.img-zoom {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .img-zoom {
+  transform: scale(1.045);
+}
+
+.caption-on-media {
+  color: #fff;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- bandes ---------- */
+
+.band {
+  background: var(--color-band);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.rule {
+  height: 1px;
+  background: #000;
 }
 
 /* ---------- motion ---------- */
@@ -89,7 +167,7 @@ body {
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -98,57 +176,54 @@ body {
 }
 
 .fade-up {
-  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-
-.delay-1 { animation-delay: 0.12s; }
-.delay-2 { animation-delay: 0.24s; }
-.delay-3 { animation-delay: 0.36s; }
-.delay-4 { animation-delay: 0.48s; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
 
 @media (prefers-reduced-motion: reduce) {
   .fade-up,
-  .card-hover {
+  .img-zoom {
     animation: none;
     transition: none;
   }
 }
 
-/* ---------- dashboard (console) ---------- */
+/* ---------- console (studio privé) ---------- */
 
 .kpi-value {
-  font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
+  font-weight: 800;
 }
 
 .bar-track {
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 999px;
+  background: #ececec;
   overflow: hidden;
 }
 .bar-fill {
   height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #8f6f14, #e3c566);
+  background: #000;
 }
 
 table.ops {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 table.ops th {
   text-align: left;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8f8f98;
+  color: var(--color-muted);
   padding: 0.6rem 0.9rem;
-  border-bottom: 1px solid rgba(201, 162, 39, 0.18);
+  border-bottom: 2px solid #000;
 }
 table.ops td {
   padding: 0.75rem 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--color-line);
   vertical-align: top;
 }
 table.ops tr:last-child td {
@@ -161,6 +236,64 @@ table.ops tr:last-child td {
   border-radius: 999px;
   display: inline-block;
 }
-.status-live { background: #10b981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.7); }
-.status-off { background: #52525b; }
-.status-wait { background: #d9a13d; box-shadow: 0 0 10px rgba(217, 161, 61, 0.5); }
+.status-live { background: #16a34a; }
+.status-off { background: #c7c7c7; }
+.status-wait { background: #d9a13d; }
+
+.field {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--color-line2);
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  color: #000;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.field:focus {
+  border-color: #000;
+}
+
+/* ---------- footer ---------- */
+
+.footer-input {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #2e2e2e;
+  padding: 0.85rem 1rem;
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.footer-input:focus {
+  border-color: #fff;
+}
+.footer-input::placeholder {
+  color: #7c7c7c;
+}
+
+.footer-link {
+  color: #b5b5b5;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+.footer-link:hover {
+  color: #fff;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #2e2e2e;
+  color: #fff;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.footer-social:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}

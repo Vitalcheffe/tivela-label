@@ -11,7 +11,7 @@ export function LogoutButton() {
         router.replace("/");
         router.refresh();
       }}
-      className="text-xs tracking-[0.14em] uppercase text-[#8f8f98] hover:text-[#ef4444] transition-colors"
+      className="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-muted hover:text-accent transition-colors"
     >
       Déconnexion
     </button>
