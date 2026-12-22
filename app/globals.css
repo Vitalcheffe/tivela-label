@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
 /* ============================================================
-   TIVELA LABEL — Design system (corporate label style)
-   Blanc / noir, accent rouge sobre, grotesque Archivo.
+   TIVELA LABEL — Design system v3.0
+   Calque exact de la maison Universal Music Group :
+   fond blanc, encre noire, filets fins, accent rouge rare,
+   grotesque Archivo, espaces généreux, tout en hairlines.
    ============================================================ */
 
 @theme {
   --color-bg: #ffffff;
   --color-ink: #000000;
-  --color-body: #1a1a1a;
-  --color-muted: #626262;
-  --color-faint: #9b9b9b;
-  --color-line: #e6e6e6;
-  --color-line2: #d6d6d6;
-  --color-band: #f6f6f6;
+  --color-body: #111111;
+  --color-muted: #555555;
+  --color-faint: #8a8a8a;
+  --color-line: #e5e5e5;
+  --color-line2: #d4d4d4;
+  --color-band: #f7f7f7;
   --color-accent: #d21f26;
   --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-body: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
@@ -27,6 +29,7 @@ body {
   background-color: var(--color-bg);
   color: var(--color-body);
   font-family: var(--font-body);
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -36,19 +39,34 @@ body {
   color: #fff;
 }
 
-/* ---------- typographie ---------- */
+/* ---------- typographie UMG ---------- */
 
-.display-hero {
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 0.98;
+/* Grande déclaration de mission — poids médium, interlettré serré */
+.statement {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
 }
 
+/* Titres de section — semi-bold, serré */
+.heading-xl {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+.heading-lg {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Sur-titre — petites capitales très espacées */
 .eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   color: var(--color-muted);
 }
 
@@ -59,13 +77,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.95rem 2.1rem;
+  padding: 1rem 2.4rem;
   background: #000;
   color: #fff;
-  font-size: 0.78rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   border: 1px solid #000;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
@@ -80,13 +98,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.95rem 2.1rem;
+  padding: 1rem 2.4rem;
   background: transparent;
   color: #000;
-  font-size: 0.78rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   border: 1px solid #000;
   transition: background 0.25s ease, color 0.25s ease;
 }
@@ -95,34 +113,63 @@ body {
   color: #fff;
 }
 
+/* Lien fléché façon UMG "Read Article" */
 .link-arrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  font-size: 0.72rem;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: #000;
-  border-bottom: 2px solid #000;
-  padding-bottom: 0.35rem;
-  transition: color 0.25s ease, border-color 0.25s ease;
+  padding-bottom: 0.25rem;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: color 0.25s ease, background-size 0.3s ease;
 }
 .link-arrow:hover {
   color: var(--color-accent);
-  border-color: var(--color-accent);
+  background-size: 100% 1px;
 }
 
+/* ---------- navigation UMG ---------- */
+
 .nav-link {
-  font-size: 0.72rem;
-  font-weight: 600;
+  position: relative;
+  font-size: 0.6875rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: #000;
+  padding: 0.35rem 0;
   transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .nav-link:hover {
   color: var(--color-accent);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+.nav-link.active {
+  color: var(--color-accent);
+}
+.nav-link.active::after {
+  transform: scaleX(1);
 }
 
 /* ---------- cartes & médias ---------- */
@@ -130,36 +177,38 @@ body {
 .card {
   background: #fff;
   border: 1px solid var(--color-line);
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  transition: border-color 0.3s ease;
 }
 .card-hover:hover {
   border-color: #000;
-  transform: translateY(-3px);
 }
 
 .img-zoom {
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .group:hover .img-zoom {
-  transform: scale(1.045);
+  transform: scale(1.04);
 }
 
-.caption-on-media {
-  color: #fff;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+/* Portraits artistes : noir & blanc au repos, couleur au survol */
+.img-duotone {
+  filter: grayscale(1) contrast(1.03);
+  transition: filter 0.6s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .img-duotone {
+  filter: grayscale(0);
+  transform: scale(1.03);
 }
 
-/* ---------- bandes ---------- */
-
-.band {
-  background: var(--color-band);
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
-}
+/* ---------- filets & bandes ---------- */
 
 .rule {
   height: 1px;
   background: #000;
+}
+
+.hairline-t {
+  border-top: 1px solid var(--color-line);
 }
 
 /* ---------- motion ---------- */
@@ -167,7 +216,7 @@ body {
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -176,21 +225,27 @@ body {
 }
 
 .fade-up {
-  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.delay-1 { animation-delay: 0.1s; }
-.delay-2 { animation-delay: 0.2s; }
-.delay-3 { animation-delay: 0.3s; }
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+
+@keyframes kenBurns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.09); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .fade-up,
-  .img-zoom {
+  .img-zoom,
+  .img-duotone {
     animation: none;
     transition: none;
   }
 }
 
-/* ---------- console (studio privé) ---------- */
+/* ---------- console (studio privé) — thème clair ---------- */
 
 .kpi-value {
   font-variant-numeric: tabular-nums;
@@ -254,46 +309,38 @@ table.ops tr:last-child td {
   border-color: #000;
 }
 
-/* ---------- footer ---------- */
+/* ---------- footer clair ---------- */
 
 .footer-input {
   width: 100%;
-  background: #1a1a1a;
-  border: 1px solid #2e2e2e;
+  background: #fff;
+  border: 1px solid var(--color-line2);
   padding: 0.85rem 1rem;
-  color: #fff;
+  color: #000;
   font-size: 0.9rem;
   outline: none;
   transition: border-color 0.2s ease;
 }
 .footer-input:focus {
-  border-color: #fff;
+  border-color: #000;
 }
 .footer-input::placeholder {
-  color: #7c7c7c;
+  color: #9a9a9a;
 }
 
 .footer-link {
-  color: #b5b5b5;
-  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
   transition: color 0.2s ease;
 }
 .footer-link:hover {
-  color: #fff;
+  color: #000;
 }
 
-.footer-social {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #2e2e2e;
-  color: #fff;
-  transition: background 0.25s ease, border-color 0.25s ease;
-}
-.footer-social:hover {
-  background: #fff;
+.footer-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
   color: #000;
-  border-color: #fff;
 }

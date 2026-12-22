@@ -43,9 +43,9 @@ const principles = [
 export default function ManifestoPage() {
   return (
     <>
-      <section className="max-w-[1280px] mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-16 py-24 lg:py-32">
         <p className="eyebrow fade-up">Manifesto</p>
-        <h1 className="display-hero fade-up delay-1 mt-5 text-[clamp(2.6rem,6vw,4.4rem)] max-w-3xl">
+        <h1 className="heading-xl fade-up delay-1 mt-6 text-[clamp(2.2rem,5vw,4rem)] max-w-3xl">
           A music house that says exactly what it is.
         </h1>
         <p className="fade-up delay-2 text-lg text-muted leading-relaxed mt-7 max-w-2xl">
@@ -56,34 +56,36 @@ export default function ManifestoPage() {
         </p>
       </section>
 
-      <section className="band">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-20">
-          <div className="grid md:grid-cols-2 gap-x-14 gap-y-14">
+      <section className="hairline-t">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-16 py-24">
+          <div className="grid md:grid-cols-2 gap-x-16 gap-y-16">
             {principles.map((p) => (
-              <div key={p.n} className="card p-9">
+              <div key={p.n} className="border-t-2 border-black pt-7">
                 <p className="text-[0.8rem] font-black tracking-[0.2em]">{p.n}</p>
-                <h2 className="text-[1.55rem] font-extrabold tracking-tight leading-snug mt-4">
+                <h2 className="text-[1.5rem] font-bold tracking-[-0.02em] leading-snug mt-4">
                   {p.t}
                 </h2>
-                <p className="text-sm text-muted leading-relaxed mt-4">{p.d}</p>
+                <p className="text-sm text-muted leading-relaxed mt-5">{p.d}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="max-w-[1280px] mx-auto px-6 lg:px-10 py-20 text-center">
-        <p className="text-[clamp(1.6rem,3.5vw,2.4rem)] font-extrabold tracking-tight leading-snug">
-          &ldquo;Nuit de Casablanca — mon c&oelig;ur est ton port.&rdquo;
-        </p>
-        <p className="eyebrow mt-5">Nourbahja · Debut Single · Q1 2027</p>
-        <div className="mt-10 flex flex-wrap gap-4 justify-center">
-          <Link href="/artists" className="btn">
-            Meet The Six Artists
-          </Link>
-          <Link href="/about" className="btn-outline">
-            About The House
-          </Link>
+      <section className="hairline-t">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-16 py-24 text-center">
+          <p className="statement text-[clamp(1.5rem,3.4vw,2.4rem)] leading-snug">
+            &ldquo;Nuit de Casablanca — mon c&oelig;ur est ton port.&rdquo;
+          </p>
+          <p className="eyebrow mt-6">Nourbahja · Debut Single · Q1 2027</p>
+          <div className="mt-12 flex flex-wrap gap-4 justify-center">
+            <Link href="/artists" className="btn">
+              Meet The Six Artists
+            </Link>
+            <Link href="/about" className="btn-outline">
+              About The House
+            </Link>
+          </div>
         </div>
       </section>
     </>

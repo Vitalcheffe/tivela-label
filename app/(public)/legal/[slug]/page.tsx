@@ -1,3 +1,5 @@
+export const instant = false;
+
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -75,20 +77,20 @@ export default async function LegalPage({
   if (!doc) notFound();
 
   return (
-    <section className="max-w-[760px] mx-auto px-6 py-20 lg:py-28">
+    <section className="max-w-[760px] mx-auto px-6 py-24 lg:py-32">
       <p className="eyebrow">Legal</p>
-      <h1 className="display-hero mt-5 text-[clamp(2.2rem,5vw,3.6rem)]">{doc.title}</h1>
-      <p className="text-lg text-muted leading-relaxed mt-6">{doc.intro}</p>
-      <div className="rule my-10" />
-      <div className="space-y-8">
+      <h1 className="heading-xl mt-6 text-[clamp(1.9rem,4.4vw,3.2rem)]">{doc.title}</h1>
+      <p className="text-lg text-muted leading-relaxed mt-7">{doc.intro}</p>
+      <div className="rule my-12" />
+      <div className="space-y-10">
         {doc.sections.map((s) => (
           <div key={s.h}>
-            <h2 className="text-lg font-extrabold tracking-tight">{s.h}</h2>
+            <h2 className="text-lg font-bold tracking-[-0.01em]">{s.h}</h2>
             <p className="text-[0.95rem] text-muted leading-relaxed mt-3">{s.p}</p>
           </div>
         ))}
       </div>
-      <p className="text-xs text-faint mt-14">TIVELA LABEL · Casablanca · 2026</p>
+      <p className="text-xs text-faint mt-16">TIVELA LABEL · Casablanca · 2026</p>
     </section>
   );
 }

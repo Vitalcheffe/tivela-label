@@ -1,3 +1,5 @@
+export const instant = false;
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,21 +34,21 @@ export default async function NewsArticlePage({
   return (
     <article>
       {/* ---------- entête ---------- */}
-      <section className="max-w-[1280px] mx-auto px-6 lg:px-10 pt-20 lg:pt-28 pb-12">
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-16 pt-20 lg:pt-28 pb-12">
         <Link href="/news" className="link-arrow">
           <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden>
             <path d="M11 5H1m0 0l4-4m-4 4l4 4" stroke="currentColor" strokeWidth="1.6" />
           </svg>
           All News
         </Link>
-        <p className="eyebrow mt-10">{item.date}</p>
-        <h1 className="display-hero mt-5 text-[clamp(2rem,5vw,3.8rem)] max-w-4xl">
+        <p className="eyebrow mt-12">{item.date}</p>
+        <h1 className="heading-xl mt-6 text-[clamp(1.9rem,4.4vw,3.4rem)] max-w-4xl">
           {item.title}
         </h1>
       </section>
 
       {/* ---------- image ---------- */}
-      <section className="max-w-[1280px] mx-auto px-6 lg:px-10 pb-12">
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-16 pb-16">
         <div className="overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -58,7 +60,7 @@ export default async function NewsArticlePage({
       </section>
 
       {/* ---------- corps ---------- */}
-      <section className="max-w-[1280px] mx-auto px-6 lg:px-10 pb-20">
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-16 pb-24">
         <div className="max-w-[760px] space-y-7 text-[1.05rem] leading-[1.8] text-body">
           <p className="text-xl leading-relaxed font-medium">{item.excerpt}</p>
           {item.body.map((p, i) => (
@@ -68,10 +70,10 @@ export default async function NewsArticlePage({
       </section>
 
       {/* ---------- plus ---------- */}
-      <section className="band">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-20">
+      <section className="hairline-t">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-16 py-24">
           <div className="flex items-end justify-between flex-wrap gap-4">
-            <h2 className="text-[clamp(1.6rem,3vw,2.2rem)] font-extrabold tracking-tight">
+            <h2 className="heading-lg text-[clamp(1.6rem,3vw,2.2rem)]">
               More News
             </h2>
             <Link href="/news" className="link-arrow">
@@ -81,15 +83,21 @@ export default async function NewsArticlePage({
               </svg>
             </Link>
           </div>
-          <div className="grid md:grid-cols-2 gap-7 mt-10">
+          <div className="grid md:grid-cols-2 gap-10 mt-12">
             {more.map((n) => (
-              <Link key={n.slug} href={`/news/${n.slug}`} className="group card card-hover overflow-hidden flex flex-col">
-                <div className="overflow-hidden aspect-[16/9]">
+              <Link key={n.slug} href={`/news/${n.slug}`} className="group flex flex-col">
+                <div className="overflow-hidden aspect-[16/9] bg-band">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={n.image} alt={n.title} className="w-full h-full object-cover img-zoom" />
+                  <img
+                    src={n.image}
+                    alt={n.title}
+                    className="w-full h-full object-cover img-zoom"
+                  />
                 </div>
-                <div className="p-6">
-                  <p className="text-xs text-faint uppercase tracking-[0.16em]">{n.date}</p>
+                <div className="pt-6">
+                  <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-faint">
+                    {n.date}
+                  </p>
                   <h3 className="text-xl font-bold leading-snug mt-3 group-hover:text-accent transition-colors">
                     {n.title}
                   </h3>
