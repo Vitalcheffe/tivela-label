@@ -4,13 +4,30 @@ Site vitrine + console d'opérations privée du label musical **TIVELA** (tivela
 Modèle : musique **IA-assistée** — paroles écrites par des humains, production
 assistée par IA, personas virtuels originaux, transparence totale.
 
+## V4 — actifs réels + système commercial vérifié (déc. 2026)
+
+- **Visuel 100 % réel** : 20 photos réelles haute qualité (portraits artistes,
+  héros, news, about — zéro image IA) + 4 vidéos de fond réelles (Pexels,
+  re-encodées 1080p h264 + posters) — bandeau vidéo sur la home et les pages
+  artistes.
+- **/licensing** : bureau B2B Licensing & Sync public — rate card, process 48 h,
+  one-stop (masters + publishing 100 % in-house), sync@tivela.ma.
+- **`lib/business.ts`** : économie unitaire **vérifiée** (Manatt/Billboard nov. 2026 :
+  Spotify US 4,80 $/1 000 ; mix TIVELA ≈ 4,30 $/1 000), coûts fixes réels
+  (186 $/an lean, 988 $/an full), scénarios 12 mois honnêtes (130 / 1 900 /
+  19 300 $/mois), vagues de sorties instrumentaux-d'abord, plan sync 3 canaux,
+  ops contenu, risques/mitigations.
+- **Console** reconstruite : vagues de sorties, calculateur interactif
+  streams→revenus, caisse & registre, plan sync, ops contenu.
+- **Décisions roster** : Embernorth priorité 1 (sync-first ambient), Static Bloom
+  priorité 2 (volume), Odella vitrine, vagues Q1/Q2/Q3 2027.
+
 ## Design
 
-V2 — refonte complète en style « grande maison de disques » corporate :
-fond **blanc**, noir/monochrome, accent rouge sobre, typographie grotesque
-**Archivo** (900 pour les titres, uppercase resserré), carrousel hero
-plein écran (7 slides), grille d'actualités, footer noir avec inscription
-e-mail. Zéro doré, zéro fond noir côté public.
+Calque « grande maison de disques » corporate : fond **blanc**, noir/monochrome,
+accent rouge sobre, typographie grotesque **Archivo** (900 pour les titres,
+uppercase resserré), carrousel hero plein écran (7 slides), bandeau vidéo
+footage réel, grille d'actualités, footer noir avec inscription e-mail.
 
 > Design system défini dans `app/globals.css` (tokens `@theme` Tailwind 4).
 
