@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ARTISTS, getArtist, LANES } from "@/lib/data";
+import { VideoBand } from "@/components/video-band";
 
 export function generateStaticParams() {
   return ARTISTS.map((a) => ({ slug: a.slug }));
@@ -55,6 +56,17 @@ export default async function ArtistPage({
           </div>
         </div>
       </section>
+
+      {/* ---------- bandeau vidéo (footage réel si disponible) ---------- */}
+      {artist.video && artist.videoPoster ? (
+        <VideoBand
+          video={artist.video}
+          poster={artist.videoPoster}
+          eyebrow={`${artist.name} · In Frame`}
+          title={artist.videoCaption ?? artist.oneLiner}
+          height="h-[46vh] min-h-[320px] max-h-[560px]"
+        />
+      ) : null}
 
       {/* ---------- corps ---------- */}
       <section className="max-w-[1440px] mx-auto px-6 lg:px-16 py-20 lg:py-28">

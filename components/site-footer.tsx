@@ -16,6 +16,7 @@ const companyLinks = [
 
 const labelLinks = [
   { href: "/manifesto", label: "Manifesto" },
+  { href: "/licensing", label: "Licensing & Sync" },
   { href: "/for-artists", label: "For Artists" },
 ];
 

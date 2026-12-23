@@ -13,6 +13,10 @@ export interface Artist {
   chorus: string[] | null; // human-written lyric excerpt (null for instrumentals)
   image: string;
   heroImage: string;
+  /** real background footage (Pexels) shown as an accent band on the artist page */
+  video?: string;
+  videoPoster?: string;
+  videoCaption?: string;
   platforms: string[];
   strategy: string;
 }
@@ -58,11 +62,14 @@ export const ARTISTS: Artist[] = [
       "Hold the last note long, let the needle find",
       "The sweetest hurt I know — your heart next to mine.",
     ],
-    image: "/images/odella-june.png",
-    heroImage: "/images/hero-odella.png",
+    image: "/images/odella-june.jpg",
+    heroImage: "/images/hero-odella.jpg",
+    video: "/videos/vinyl-spin.mp4",
+    videoPoster: "/images/poster-vinyl-spin.jpg",
+    videoCaption: "The needle finds the groove — every TIVELA master cut for warmth.",
     platforms: ["Spotify", "YouTube", "TikTok", "Apple Music"],
     strategy:
-      "Flagship. Nostalgia lane leader: TikTok 'parents react' content angle, editorial soul playlists, vinyl-crackle visual identity.",
+      "Brand flagship — Wave 1. Persona vitrine : croissance par canaux propres (TikTok 'parents react', YouTube), les recommandations algorithmiques Spotify étant fermées par défaut aux personas IA.",
   },
   {
     slug: "cassette-royale",
@@ -83,11 +90,11 @@ export const ARTISTS: Artist[] = [
       "Play it back, play it back on the radio,",
       "We were gold, we were chrome, we were electric.",
     ],
-    image: "/images/cassette-royale.png",
-    heroImage: "/images/hero-cassette.png",
+    image: "/images/cassette-royale.jpg",
+    heroImage: "/images/hero-cassette.jpg",
     platforms: ["Spotify", "YouTube", "TikTok", "Apple Music"],
     strategy:
-      "Second flagship of the nostalgia lane: driving/dance playlists, 80s-nostalgia TikTok trends, high BPM content sync.",
+      "Wave 2. Retro gaming / brand-content sync + playlists conduite — versions instrumentales d'abord.",
   },
   {
     slug: "static-bloom",
@@ -108,11 +115,14 @@ export const ARTISTS: Artist[] = [
       "One more loop before I sleep,",
       "Rain on tape, the night runs deep.",
     ],
-    image: "/images/static-bloom.png",
-    heroImage: "/images/hero-static.png",
+    image: "/images/static-bloom.jpg",
+    heroImage: "/images/hero-static.jpg",
+    video: "/videos/rain-window.mp4",
+    videoPoster: "/images/poster-rain-window.jpg",
+    videoCaption: "2 a.m. somewhere — the sound the catalog is built for.",
     platforms: ["Spotify", "YouTube", "Apple Music"],
     strategy:
-      "Volume engine: 2–3 releases per month, targeting lofi/study/sleep algorithmic playlists + long-form YouTube mixes.",
+      "Priority 2 — Volume engine. Lofi/soul : 2–3 sorties/mois, mixes longs YouTube 3×/semaine, playlists algorithmiques instrumentales — zéro exposition vocal-IA.",
   },
   {
     slug: "embernorth",
@@ -128,11 +138,14 @@ export const ARTISTS: Artist[] = [
     debutTitle: "Glacier Letters",
     debutDate: "Q1 2027",
     chorus: null,
-    image: "/images/embernorth.png",
-    heroImage: "/images/hero-ember.png",
+    image: "/images/embernorth.jpg",
+    heroImage: "/images/hero-ember.jpg",
+    video: "/videos/ember-fog.mp4",
+    videoPoster: "/images/poster-ember-fog.jpg",
+    videoCaption: "Glacial valleys, one warm ember — the sound of Glacier Letters.",
     platforms: ["Spotify", "YouTube", "Apple Music"],
     strategy:
-      "Volume + sync lane: 1–2 releases per month, long-form YouTube mixes, ambient/focus playlists, sync licensing catalogue.",
+      "Priority 1 — sync-first. Ambient/cinematic : la ligne la plus bankable du label (sync + long-form + zéro risque vocal). 1–2 sorties/mois + catalogue non-exclusif en libraries.",
   },
   {
     slug: "malima",
@@ -153,11 +166,11 @@ export const ARTISTS: Artist[] = [
       "Move with me 'til the morning comes,",
       "We are young, we are drums, we are one.",
     ],
-    image: "/images/malima.png",
-    heroImage: "/images/hero-malima.png",
+    image: "/images/malima.jpg",
+    heroImage: "/images/hero-malima.jpg",
     platforms: ["Spotify", "YouTube", "TikTok", "Apple Music"],
     strategy:
-      "Growth lane lead: afrobeats playlists (global + diaspora), dance challenge formats on TikTok, summer seasonal pushes.",
+      "Wave 3. Afropop vocal = pari le plus dur (badge persona + détection vocale) — on attend que les audiences des canaux propres existent.",
   },
   {
     slug: "nourbahja",
@@ -178,11 +191,11 @@ export const ARTISTS: Artist[] = [
       "Danse avec moi jusqu'au matin du monde,",
       "Nuit de Casablanca — mon cœur est ton port.",
     ],
-    image: "/images/nourbahja.png",
-    heroImage: "/images/hero-nourbahja.png",
+    image: "/images/nourbahja.jpg",
+    heroImage: "/images/hero-nourbahja.jpg",
     platforms: ["Spotify", "YouTube", "TikTok", "Deezer", "Apple Music"],
     strategy:
-      "Growth lane, home market: Morocco + francophone Europe playlists, Deezer (strong Maghreb presence), local TikTok scenes.",
+      "Wave 2. Marché domicile : B2B direct Maroc/MENA (publicités, OTT, tourisme, hôtellerie) + Deezer francophone avec chaîne humaine documentée — différenciation maximale, pool mondial plus petit.",
   },
 ];
 
@@ -195,48 +208,12 @@ export function getArtist(slug: string): Artist | undefined {
 /* ------------------------------------------------------------------ */
 
 export const PIPELINE = [
-  { artist: "Odella June", lane: "Nostalgie", genre: "Retro Soul", single: "Slow Gold", cible: "Q1 2027", statut: "Écriture & démo" },
-  { artist: "Cassette Royale", lane: "Nostalgie", genre: "Synth-Funk", single: "Electric Boulevard", cible: "Q1 2027", statut: "Écriture & démo" },
-  { artist: "Static Bloom", lane: "Volume", genre: "Lofi Soul", single: "Rain on Tape", cible: "Q1 2027", statut: "Écriture & démo" },
-  { artist: "Embernorth", lane: "Volume", genre: "Ambient", single: "Glacier Letters", cible: "Q1 2027", statut: "Écriture & démo" },
-  { artist: "Malima", lane: "Croissance", genre: "Afropop", single: "Accra Sunrise", cible: "Q1 2027", statut: "Écriture & démo" },
-  { artist: "Nourbahja", lane: "Croissance", genre: "Maghreb Fusion", single: "Nuit de Casablanca", cible: "Q1 2027", statut: "Écriture & démo" },
-];
-
-export const FINANCE_COSTS = [
-  { poste: "DistroKid Ultimate (multi-artistes, sorties illimitées)", cout: "≈ 90 $ / an" },
-  { poste: "Suno Premier (60 téléchargements / mois, droits commerciaux)", cout: "≈ 360 $ / an" },
-  { poste: "Mastering (BandLab gratuit ou eMastered illimité)", cout: "0 – 468 $ / an" },
-  { poste: "Content ID DistroKid (≈ 36 singles)", cout: "≈ 180 $ / an" },
-  { poste: "Pitch playlists (SubmitHub / Groover, budget test)", cout: "100 – 200 $ / an" },
-  { poste: "Site + dashboard + API (Vercel, déjà en place)", cout: "0 $ / an" },
-];
-
-export const FINANCE_SCENARIOS = [
-  {
-    nom: "Prudent",
-    hypothese: "Catalogue 60 titres, pas de percée, ~75 000 streams / mois",
-    streams: "75 000 / mois",
-    revenus: "≈ 225 – 375 $ / mois",
-    an: "≈ 2 700 – 4 500 $ / an",
-    pourcentage: 18,
-  },
-  {
-    nom: "Réaliste",
-    hypothese: "Catalogue 120 titres, 2 titres en playlists algorithmiques, ~400 000 streams / mois + YouTube",
-    streams: "400 000 / mois",
-    revenus: "≈ 1 200 – 2 000 $ / mois",
-    an: "≈ 14 400 – 24 000 $ / an",
-    pourcentage: 55,
-  },
-  {
-    nom: "Ambitieux",
-    hypothese: "1 moment viral TikTok + 2 artistes en playlists éditoriales, ~1,5 M streams / mois + YouTube 5 M vues / mois",
-    streams: "1,5 M / mois",
-    revenus: "≈ 4 500 – 7 500 $ / mois",
-    an: "≈ 54 000 – 90 000 $ / an",
-    pourcentage: 100,
-  },
+  { artist: "Embernorth", lane: "Volume", genre: "Ambient", single: "Glacier Letters", cible: "Vague 1 · Q1 2027", statut: "Écriture & démo" },
+  { artist: "Static Bloom", lane: "Volume", genre: "Lofi Soul", single: "Rain on Tape", cible: "Vague 1 · Q1 2027", statut: "Écriture & démo" },
+  { artist: "Odella June", lane: "Nostalgie", genre: "Retro Soul", single: "Slow Gold", cible: "Vague 1 · Q1 2027", statut: "Écriture & démo" },
+  { artist: "Cassette Royale", lane: "Nostalgie", genre: "Synth-Funk", single: "Electric Boulevard", cible: "Vague 2 · Q2 2027", statut: "Écriture & démo" },
+  { artist: "Nourbahja", lane: "Croissance", genre: "Maghreb Fusion", single: "Nuit de Casablanca", cible: "Vague 2 · Q2 2027", statut: "Écriture & démo" },
+  { artist: "Malima", lane: "Croissance", genre: "Afropop", single: "Accra Sunrise", cible: "Vague 3 · Q3 2027", statut: "Écriture & démo" },
 ];
 
 export const PLAYBOOK = [
@@ -294,13 +271,41 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   {
+    slug: "tivela-sequences-first-releases-in-three-waves",
+    title: "TIVELA Sequences Its First Releases in Three Commercial Waves",
+    date: "December 23, 2026",
+    year: "2026",
+    excerpt:
+      "Instrumentals first, personas second, vocal afropop last: the label sequences its launch around verified platform economics rather than a simultaneous splash.",
+    image: "/images/news-roster.jpg",
+    body: [
+      "TIVELA LABEL has sequenced its launch into three waves. Wave 1 (Q1 2027) opens with the two instrumental lines — Embernorth's ambient 'Glacier Letters' and Static Bloom's lofi 'Rain on Tape' — alongside Odella June's 'Slow Gold' as the label's brand flagship.",
+      "Wave 2 (Q2 2027) follows with Cassette Royale's synth-funk and Nourbahja's Maghreb fusion, the label's home-market artist. Wave 3 (Q3 2027) completes the founding slate with Malima's afropop debut, timed to audiences the label will have built by then.",
+      "The sequence follows the label's reading of 2026 platform economics: instrumental catalogs carry zero vocal-detection risk, compound fastest across playlists and long-form listening, and are the most licensable asset class — while vocal personas are excluded by default from algorithmic recommendations and must be grown through owned channels first.",
+    ],
+  },
+  {
+    slug: "sync-desk-opens-for-the-instrumental-catalog",
+    title: "Sync Desk Opens for the Instrumental Catalog",
+    date: "December 23, 2026",
+    year: "2026",
+    excerpt:
+      "One-stop licensing is live: masters and publishing owned 100% in-house, written quotes within 48 hours, stems and alternate cuts with every master.",
+    image: "/images/hero-ember.jpg",
+    body: [
+      "TIVELA LABEL's sync desk is open for business. The instrumental catalog — Embernorth's ambient and cinematic line, Static Bloom's lofi and chill cuts, Cassette Royale's retro grooves — is available for advertising, OTT, documentary, brand content and in-store use, worldwide.",
+      "Every track in the catalog is one-stop: masters and publishing are owned entirely by the label, with no third-party clears and no sub-publishers. Compositions originate as human-written briefs in the TIVELA songwriting room, and AI-assisted credits are declared per track through DDEX metadata on every release.",
+      "Written quotes are returned within 48 hours of a brief, with stems and 15/30/60-second alternate cuts delivered alongside the master. Requests: sync@tivela.ma.",
+    ],
+  },
+  {
     slug: "tivela-label-unveils-founding-roster",
     title: "TIVELA LABEL Unveils Its Founding Roster of Six Artists",
     date: "December 22, 2026",
     year: "2026",
     excerpt:
       "Six original virtual artists across three strategic lines — Nostalgia, Volume and Growth — mark the first slate of the Casablanca-based AI-assisted music house.",
-    image: "/images/news-roster.png",
+    image: "/images/news-roster.jpg",
     body: [
       "TIVELA LABEL today presents its founding roster: six original virtual artists — Odella June, Cassette Royale, Static Bloom, Embernorth, Malima and Nourbahja — each with a defined universe, a debut single already written and a clear lane strategy.",
       "The roster is deliberately built across three lines. Nostalgia pairs retro soul and synth-funk with the audiences most loyal to catalog listening. Volume powers lofi and ambient lanes where consistent output compounds playlist surface. Growth positions afropop and Maghreb fusion where streaming rises fastest and virtual competition is thinnest.",
@@ -309,14 +314,14 @@ export const NEWS: NewsItem[] = [
   },
   {
     slug: "first-singles-scheduled-q1-2027",
-    title: "First Singles Scheduled for Q1 2027 Across All Three Lines",
+    title: "Six Debut Singles Scheduled Across Three 2027 Waves",
     date: "December 18, 2026",
     year: "2026",
     excerpt:
-      "Six debut singles enter final production, targeting a cadence of one release per artist every four to six weeks after launch.",
-    image: "/images/news-singles.png",
+      "Six debut singles enter final production across three launch waves — see today's sequencing announcement for the calendar.",
+    image: "/images/news-singles.jpg",
     body: [
-      "TIVELA LABEL confirms its first release window: the six debut singles of the founding roster are scheduled for the first quarter of 2027, distributed globally on all major platforms.",
+      "TIVELA LABEL confirms its first release windows: the founding roster debuts across 2027 in three commercial waves — instrumentals first in Q1, Cassette Royale and Nourbahja in Q2, Malima in Q3 — distributed globally on all major platforms.",
       "Odella June's \u201cSlow Gold\u201d, Cassette Royale's \u201cElectric Boulevard\u201d, Static Bloom's \u201cRain on Tape\u201d, Embernorth's \u201cGlacier Letters\u201d, Malima's \u201cAccra Sunrise\u201d and Nourbahja's \u201cNuit de Casablanca\u201d will open the catalog.",
       "After launch, the label moves to a steady cadence: one single per artist every four to six weeks, released on Fridays with Spotify for Artists pitching at least seven days ahead of each drop.",
     ],
@@ -328,7 +333,7 @@ export const NEWS: NewsItem[] = [
     year: "2026",
     excerpt:
       "The label adopts DDEX credit declarations on all tracks — stating exactly which parts of each song are AI-performed and which are human-written.",
-    image: "/images/news-disclosure.png",
+    image: "/images/news-disclosure.jpg",
     body: [
       "TIVELA LABEL announces a disclosure policy it considers non-negotiable: every release carries machine-readable DDEX credits declaring the role of AI in vocals, instrumentation, composition and post-production, alongside the human credits of the songwriting room.",
       "The policy follows the direction taken by the major platforms, which in 2026 tightened monetization rules for fully-generated catalogs. TIVELA's position is simple: an honest catalog is a durable catalog.",
@@ -342,7 +347,7 @@ export const NEWS: NewsItem[] = [
     year: "2026",
     excerpt:
       "The label's writing studio is now operational — every TIVELA song starts as a human-written lyric, melody idea and arrangement brief.",
-    image: "/images/news-studio.png",
+    image: "/images/news-studio.jpg",
     body: [
       "TIVELA LABEL's songwriting room is officially operational in Casablanca. It is the heart of the house: every track in the catalog starts there as a human-written lyric and arrangement brief before any production begins.",
       "The room writes in English, French and Darija, matching the three markets the roster addresses — global playlists for the nostalgia lines, and home-market releases for Nourbahja's Maghreb audience.",
@@ -356,7 +361,7 @@ export const NEWS: NewsItem[] = [
     year: "2026",
     excerpt:
       "Unlimited multi-artist releases, YouTube Content ID and full commercial rights selected as the label's distribution backbone.",
-    image: "/images/news-distro.png",
+    image: "/images/news-distro.jpg",
     body: [
       "TIVELA LABEL has selected DistroKid Ultimate as its distribution backbone: unlimited releases across six artist accounts, YouTube Content ID on the full catalog, and full commercial rights on every master.",
       "The choice anchors the volume strategy: the lofi and ambient lines plan two to three releases per month, which requires a flat-cost distribution model rather than per-release fees.",
@@ -370,7 +375,7 @@ export const NEWS: NewsItem[] = [
     year: "2026",
     excerpt:
       "A catalog of anonymous tracks earns once; artists with names, faces and stories earn playlists, followers and repeat listens.",
-    image: "/images/hero-odella.png",
+    image: "/images/hero-odella.jpg",
     body: [
       "The cheapest way to flood streaming platforms is to publish anonymous tracks. It is also the fastest way to earn nothing: anonymous catalogs do not get followed, saved or playlisted — they get skipped.",
       "TIVELA builds artists instead: original personas with coherent universes, visual identities and stories. A listener who saves one Odella June single has a reason to look for the next one. That is the compounding effect the label is built around.",

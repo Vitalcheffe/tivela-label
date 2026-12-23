@@ -3,12 +3,13 @@ import { ARTISTS, LANES, NEWS } from "@/lib/data";
 import type { Lane } from "@/lib/data";
 import { HeroCarousel } from "@/components/hero-carousel";
 import type { Slide } from "@/components/hero-carousel";
+import { VideoBand } from "@/components/video-band";
 
 const laneOrder: Lane[] = ["nostalgia", "volume", "growth"];
 
 const slides: Slide[] = [
   {
-    image: "/images/hero-studio.png",
+    image: "/images/hero-studio.jpg",
     name: "TIVELA LABEL",
     sub: "AI-Assisted Music House · Casablanca",
     href: "/about",
@@ -72,6 +73,17 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ================= CINEMA BAND (FOOTAGE RÉEL) ================= */}
+      <VideoBand
+        video="/videos/studio-console.mp4"
+        poster="/images/poster-studio-console.jpg"
+        eyebrow="The House · Casablanca"
+        title="A working studio, a label desk, and six artists on the board."
+        text="Real desks, real decisions, real masters — human direction on every release the machines perform."
+        cta={{ label: "How We Work", href: "/about" }}
+        align="bottom"
+      />
 
       {/* ================= WHAT'S NEW ================= */}
       <section className="hairline-t">

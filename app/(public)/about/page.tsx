@@ -81,7 +81,7 @@ export default function AboutPage() {
         <div className="overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/about-studio.png"
+            src="/images/about-studio.jpg"
             alt="The TIVELA songwriting studio"
             className="w-full aspect-[21/9] object-cover"
           />
