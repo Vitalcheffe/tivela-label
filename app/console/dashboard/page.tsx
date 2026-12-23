@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import {
@@ -449,6 +450,12 @@ export default function DashboardPage() {
             </div>
           </div>
           <div className="flex items-center gap-6">
+            <Link
+              href="/studio-29b8d2d548ab802b/pipeline"
+              className="text-xs font-bold text-black border-b-2 border-black pb-0.5 hover:opacity-60"
+            >
+              Pipeline commercial →
+            </Link>
             <span className="text-xs text-muted">
               Connecté :{" "}
               <span className="font-bold text-black">vitalcheffe</span>

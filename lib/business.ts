@@ -166,23 +166,27 @@ export const RELEASE_WAVES: ReleaseWave[] = [
   },
 ];
 
-/* ---------- 5. Plan licensing & sync ---------- */
+/* ---------- 5. Plan licensing & sync — RÉVISÉ 23 déc. 2026 (v5.0) ---------- */
+/* Recherche vérifiée : Songtradr self-serve FERMÉ (sept. 2026), bibliothèques
+   stock traditionnelles (Pond5, AudioJungle, Artlist, Epidemic, Soundstripe,
+   Musicbed) INTERDITES au contenu AI. Seule place de marché ouverte :
+   AudioSparx/RadioSparx. Le canal prioritaire devient la vente directe B2B. */
 
 export const SYNC_PLAN = [
   {
-    canal: "Places de marché non-exclusives (Songtradr, Pond5, libraries IA-friendly)",
-    cibles: "Embernorth + Static Bloom + Cassette Royale (instrumentaux)",
-    attentes: "0–500 $ par placement, 50 % de partage — volume long, zéro exclusivité",
+    canal: "Licensing direct B2B — CANAL PRIORITAIRE (notre /licensing)",
+    cibles: "Pipeline de 18 prospects réels (agences, productions, gaming, tourisme — voir console)",
+    attentes: "100 % de la valeur pour le label · 25–500 $+/licence (vérifié multi-sources) · indie film 500–2 500 $",
   },
   {
-    canal: "B2B direct Maroc / MENA / francophone (publicités, OTT, tourisme, hôtellerie)",
-    cibles: "Nourbahja + Embernorth",
-    attentes: "200–2 000 $ par cue — pas d'intermédiaire, relation directe",
+    canal: "AudioSparx / RadioSparx — seule place de marché ouverte (3 titres minimum, non-exclusif, ~50 %)",
+    cibles: "Static Bloom (ligne lofi/ambiance = cœur du catalogue RadioSparx retail/hôtellerie)",
+    attentes: "Dossier 3 titres à monter · soumission en attente d'autorisation · non-exclusive perpétuelle compatible vente directe",
   },
   {
-    canal: "Chaîne libre type NCS (crédit + licensing backend)",
-    cibles: "Cuts instrumentaux Static Bloom / Embernorth",
-    attentes: "Top de funnel + Content ID sur usages tiers — le vrai levier label",
+    canal: "Distribution streaming avec disclosure DDEX « Partly Gen AI » (DistroKid ~23 $/an)",
+    cibles: "Toutes les sorties officielles Vague 1-3",
+    attentes: "Revenu passif long-courrier — jamais le pilier an 1 · Content ID à revendiquer dès usages tiers",
   },
 ];
 

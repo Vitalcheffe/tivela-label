@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LICENSING_CATALOG, RATE_CARD } from "@/lib/commercial";
 
 export const metadata: Metadata = {
   title: "Licensing & Sync",
@@ -61,13 +62,7 @@ const steps = [
   { n: "04", title: "Delivery", detail: "Master + stems + alternate lengths, within days." },
 ];
 
-const rateCard = [
-  { usage: "Web & social (brand channels)", term: "1 year, worldwide", fee: "from $200" },
-  { usage: "Corporate & internal", term: "2 years", fee: "from $350" },
-  { usage: "In-store & hospitality background", term: "1 year, per venue", fee: "from $250 / venue" },
-  { usage: "OTT / series / documentary", term: "per placement", fee: "on request" },
-  { usage: "Advertising (TV / digital)", term: "per campaign", fee: "on request" },
-];
+
 
 export default function LicensingPage() {
   return (
@@ -135,6 +130,56 @@ export default function LicensingPage() {
         </div>
       </section>
 
+      {/* ---------- track catalog ---------- */}
+      <section className="hairline-t">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-16 py-24 lg:py-28">
+          <p className="eyebrow">Track Catalog — 12 cues</p>
+          <h2 className="heading-lg fade-up mt-4 text-[clamp(1.9rem,3.6vw,2.9rem)]">
+            Written, specified, cleared.
+          </h2>
+          <p className="text-sm text-muted mt-4 max-w-2xl leading-relaxed">
+            Every cue is briefed to the bar: BPM, key, instrumentation, moods
+            and target usages. Each delivers 15s / 30s / 60s cuts plus master.
+            Pre-production briefs — masters land with Wave 1.
+          </p>
+          <div className="card overflow-x-auto mt-10">
+            <table className="ops">
+              <thead>
+                <tr>
+                  <th>Cue</th>
+                  <th>Title</th>
+                  <th>Artist / Line</th>
+                  <th>BPM · Key</th>
+                  <th>Moods</th>
+                  <th>Target usages</th>
+                  <th>Cuts</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LICENSING_CATALOG.map((t) => (
+                  <tr key={t.id}>
+                    <td className="text-faint font-mono text-xs">{t.id}</td>
+                    <td className="text-black font-bold whitespace-nowrap">{t.titre}</td>
+                    <td className="text-xs text-muted whitespace-nowrap">
+                      <span className="text-black font-semibold">{t.artiste}</span> · {t.ligne}
+                    </td>
+                    <td className="text-xs text-muted whitespace-nowrap">{t.bpm} · {t.tonalite}</td>
+                    <td className="text-xs text-muted">{t.moods.join(" / ")}</td>
+                    <td className="text-xs text-muted leading-relaxed max-w-[240px]">{t.usages.join(" · ")}</td>
+                    <td className="text-xs text-muted whitespace-nowrap">{t.cuts.split(" + master")[0]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-faint mt-4 max-w-2xl leading-relaxed">
+            Metadata above is the brief each cue is produced against — the same
+            sheet travels with the master on delivery. Alternate keys, tempos
+            and instrumentation on request at briefing.
+          </p>
+        </div>
+      </section>
+
       {/* ---------- why we clear fast ---------- */}
       <section className="hairline-t">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-16 py-24 lg:py-28">
@@ -191,11 +236,11 @@ export default function LicensingPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {rateCard.map((r) => (
+                  {RATE_CARD.map((r) => (
                     <tr key={r.usage}>
                       <td className="text-black font-semibold">{r.usage}</td>
-                      <td className="text-muted">{r.term}</td>
-                      <td className="font-bold whitespace-nowrap">{r.fee}</td>
+                      <td className="text-muted">{r.terme}</td>
+                      <td className="font-bold whitespace-nowrap">{r.tarif}</td>
                     </tr>
                   ))}
                 </tbody>
