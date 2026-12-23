@@ -14,6 +14,7 @@ const NAV = [
   { href: "/about", label: "About" },
   { href: "/news", label: "News" },
   { href: "/artists", label: "Artists" },
+  { href: "/music", label: "Music" },
   { href: "/licensing", label: "Licensing" },
   { href: "/for-artists", label: "For Artists" },
   { href: "/contact", label: "Contact" },
