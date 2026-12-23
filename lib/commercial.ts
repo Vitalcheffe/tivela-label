@@ -239,3 +239,66 @@ export const CLAIM_CHECK = [
   { claim: "Spotify ~3 $/1 000 streams côté enregistrement", verdict: "VÉRIFIÉ", preuve: "niew.ai ~2,97 $ + Loud&Clear — cohérent" },
   { claim: "Œuvres 100 % AI sans copyright US (droits faibles pour licencier)", verdict: "VÉRIFIÉ", preuve: "US Copyright Office — guideline IA ; c'est POURQUOI la chaîne humaine documentée TIVELA est structurelle" },
 ];
+
+/* ---------- I. Modèles d'outreach — PRÊTS, jamais envoyés (autorisation requise) ---------- */
+
+export interface OutreachTemplate {
+  id: string;
+  cible: string;
+  objet: string;
+  corps: string[];
+}
+
+export const OUTREACH_TEMPLATES: OutreachTemplate[] = [
+  {
+    id: "A",
+    cible: "Agences com / pub / digital (Maroc)",
+    objet: "Musique originale sous licence — catalogue TIVELA (cuts 15/30/60 s)",
+    corps: [
+      "Bonjour [Prénom / équipe],",
+      "Je suis [Prénom], fondateur de TIVELA LABEL (Casablanca) — label instrumental ambient/lofi, production AI-assistée pleinement déclarée, masters et publishing 100 % maison. Concrètement : one-stop, une seule signature, aucun tiers à clearer.",
+      "Je repère votre travail sur [projet/campagne précis] — je vous écris parce que vos films de marque consomment des cues musicales en continu.",
+      "Quatre cues sont déjà rendues et écoutables : tivela-label.vercel.app/licensing (master + cuts 15/30/60 s). Licences web dès 150 $, corporate dès 300 $, devis écrit sous 48 h.",
+      "Si un brief musique arrive sur un prochain film, je peux envoyer une sélection ciblée — ou produire une cue sur mesure (tonalité, tempo, instrumentation ajustables).",
+      "Bien à vous,",
+      "[Prénom] — TIVELA LABEL · [email de contact]",
+    ],
+  },
+  {
+    id: "B",
+    cible: "Maisons de production audiovisuelle / cinéma",
+    objet: "Cues instrumentaux one-stop pour vos films — 4 masters déjà rendus",
+    corps: [
+      "Bonjour [Prénom / équipe],",
+      "TIVELA LABEL (Casablanca) produit des cues instrumentaux originaux — ambient cinématique et lofi — avec une chaîne d'auteur documentée et une production AI-assistée déclarée. Masters et publishing détenus à 100 % par le label : une licence, une signature.",
+      "Quatre masters Vague 1 sont rendus et écoutables : tivela-label.vercel.app/licensing — chaque cue livre master + stems + cuts 15/30/60 s. Film indépendant / documentaire dès 600 $ par placement, campagne TV sur devis.",
+      "Je peux préparer une sélection alignée sur vos projets en cours ([référence de film/série]) — ou un cue sur mesure si le brief l'exige.",
+      "Bien à vous,",
+      "[Prénom] — TIVELA LABEL · [email de contact]",
+    ],
+  },
+  {
+    id: "C",
+    cible: "Relance courte (J+7)",
+    objet: "Re: Musique originale sous licence — catalogue TIVELA",
+    corps: [
+      "Bonjour [Prénom],",
+      "Je me permets une relance — je sais que les briefs musique arrivent souvent au dernier moment. Le catalogue (4 masters + cuts 15/30/60 s) reste écoutable ici : tivela-label.vercel.app/licensing.",
+      "Un simple « envoyez une sélection » suffit pour recevoir 3 cues ciblées. Sinon, dites-moi simplement « pas maintenant » et je ne reviendrai qu'au prochain trimestre.",
+      "[Prénom] — TIVELA LABEL",
+    ],
+  },
+  {
+    id: "D",
+    cible: "Gaming / studios internationaux (EN)",
+    objet: "Original instrumental cues — one-stop licensing (4 masters online)",
+    corps: [
+      "Hi [First name],",
+      "I run TIVELA LABEL (Casablanca) — an instrumental label (ambient / lofi / retro grooves) with fully disclosed AI-assisted production and 100% in-house masters and publishing: one signature clears both sides.",
+      "Four Wave-1 masters with 15/30/60 s cuts are live at tivela-label.vercel.app/licensing. Trailer / in-game licenses from $300, custom cues on brief (key, tempo, instrumentation adjustable).",
+      "If a project needs music, I can send a targeted selection — or produce to brief.",
+      "Best,",
+      "[First name] — TIVELA LABEL · [contact email]",
+    ],
+  },
+];

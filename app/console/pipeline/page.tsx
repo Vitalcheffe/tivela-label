@@ -17,6 +17,7 @@ import {
   REVENUE_TRUTH,
   OUTREACH_RULES,
   CLAIM_CHECK,
+  OUTREACH_TEMPLATES,
 } from "@/lib/commercial";
 import { LogoutButton } from "@/components/logout-button";
 import { Logo } from "@/components/logo";
@@ -356,6 +357,46 @@ async function PipelineContent() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ---------------- Outreach templates ---------------- */}
+        <section>
+          <div className="flex items-baseline gap-4">
+            <h2 className="text-2xl font-extrabold tracking-tight">
+              Modèles d&apos;outreach — prêts, jamais envoyés
+            </h2>
+            <div className="rule flex-1" />
+          </div>
+          <p className="text-sm text-muted mt-2 mb-5">
+            À personnaliser par prospect ([Prénom], [email de contact]) puis à
+            envoyer uniquement après autorisation. Chaque modèle est aussi
+            disponible en .txt dans TIVELA_catalog/outreach/ (sandbox) pour
+            copier-coller direct.
+          </p>
+          <div className="space-y-4">
+            {OUTREACH_TEMPLATES.map((tpl) => (
+              <details key={tpl.id} className="card p-6">
+                <summary className="cursor-pointer list-none">
+                  <span className="text-[0.62rem] font-bold uppercase tracking-[0.22em] text-muted">
+                    Modèle {tpl.id}
+                  </span>
+                  <span className="block text-sm font-bold text-black mt-1">
+                    {tpl.cible}
+                  </span>
+                  <span className="block text-xs text-muted mt-1">
+                    Objet : {tpl.objet}
+                  </span>
+                </summary>
+                <div className="mt-4 border-t border-line pt-4 bg-band p-4">
+                  {tpl.corps.map((line, i) => (
+                    <p key={i} className="text-sm text-black leading-relaxed whitespace-pre-wrap mb-2">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              </details>
+            ))}
           </div>
         </section>
 
