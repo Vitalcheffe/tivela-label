@@ -1,8 +1,37 @@
 # TIVELA LABEL — AI-Assisted Music House
 
 Site vitrine + console d'opérations privée du label musical **TIVELA** (tivela.ma).
-Modèle : musique **IA-assistée** — paroles écrites par des humains, production
-assistée par IA, personas virtuels originaux, transparence totale.
+Modèle : musique **IA-assistée** — direction créative humaine, production
+assistée par IA, transparence totale sur chaque sortie.
+
+## V6 — Validation commerciale des 4 masters (23 déc. 2026)
+
+- **Revue musicale complète** (partitions + mesure BS.1770-4) : les 4 masters
+  sont cohérents, complets et défendables — verdicts 4/5, 4/5, 4/5, 4,5/5.
+  Réserves à traiter : profil spectral sombre (86-87 % < 500 Hz) à valider en
+  A/B humain ; panel d'écoute indépendant obligatoire avant tout envoi externe
+  (protocole + fiche d'évaluation livrés dans `download/`).
+- **Dossier droits & provenance** par master : chaîne de création documentée
+  (brief verrouillé → partition note-à-note → moteur interne → mastering),
+  empreintes SHA-256, outils & licences (numpy/scipy BSD, ffmpeg LGPL — sorties
+  non contaminées), zéro sample tiers, zéro voix. Position d'autorial honnête :
+  direction créative humaine + exécution assistée IA, déclarée — jamais
+  survendue comme « 100 % humaine ».
+- **AudioSparx revérifié aux sources officielles** : part réelle du concédant
+  **40 %** (l'hypothèse ~50 % est corrigée partout), licence **perpétuelle et
+  irrévocable** (retraits refusés), **garantie d'autorial humain +
+  indemnisation**. Soumission SUSPENDUE — 3 points d'éligibilité à arbitrer
+  par le dirigeant (E1 garantie / E2 perpétuité / E3 économie 40 %).
+- **2 propositions B2B personnalisées prêtes (non envoyées)** : EL 25 Studio
+  (500+ vidéos/12 ans, clients Stellantis/Wydad — pack studio 300 $, licence
+  par film dès 300 $) et Klem Group (groupe 1976, campagnes ONMT — Embernorth
+  premium dès 600 $/placement, framework annuel possible).
+- **`/licensing` buyer-first** : préviews **téléchargeables** (master + cuts
+  MP3 par cue), badges EN « Master ready », statut vagues « Wave N · Qx 2027 »,
+  copy d'autorial alignée sur la politique de transparence IA du label.
+- **Console pipeline enrichi** : données AudioSparx corrigées + EL25/Klem
+  revérifiés + bloc `V6_VALIDATION` (verdicts, QC mastering, améliorations,
+  protocole d'écoute).
 
 ## V5.1 — Wave 1 : le catalogue parle (23 déc. 2026)
 

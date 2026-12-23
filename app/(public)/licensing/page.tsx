@@ -84,17 +84,17 @@ const advantages = [
   {
     title: "One-stop. Every track.",
     detail:
-      "Masters and publishing are owned 100% by the label — no third-party clears, no sub-publishers, one signature.",
+      "Masters and publishing are controlled 100% by the label — no third-party clears, no sub-publishers, one signature.",
   },
   {
-    title: "Documented human writing",
+    title: "A documented authorship chain",
     detail:
-      "Every composition starts as a human-written brief and melody file in the TIVELA songwriting room — the authorship chain is archived and dated.",
+      "Every cue starts from a locked creative brief — tempo, key, instrumentation, form — and the full authorship chain is archived and dated per track.",
   },
   {
-    title: "Full DDEX disclosure",
+    title: "AI assistance, fully disclosed",
     detail:
-      "AI-assisted credits are declared per track on every release — compliant with 2026 platform policy for production music.",
+      "Production is AI-assisted and declared on every release — the honest, 2026-compliant position for production music, stated plainly to buyers.",
   },
   {
     title: "Fast delivery",
@@ -122,10 +122,11 @@ export default function LicensingPage() {
           Music built to clear.
         </h1>
         <p className="fade-up delay-2 text-lg text-muted leading-relaxed mt-7 max-w-2xl">
-          A catalog of original instrumentals — written by people, produced
-          in-house, owned end to end. One license, one signature, no
-          third-party rights. Cleared for advertising, OTT, documentary,
-          brand content and in-store use, worldwide.
+          A catalog of original instrumentals — composed in-house under
+          human creative direction, produced with disclosed AI assistance,
+          owned end to end. One license, one signature, no third-party
+          rights. Cleared for advertising, OTT, documentary, brand content
+          and in-store use, worldwide.
         </p>
         <div className="fade-up delay-3 mt-10 flex flex-wrap gap-4">
           <a href="mailto:sync@tivela.ma?subject=Sync%20request%20—%20TIVELA%20catalog" className="btn">
@@ -187,7 +188,8 @@ export default function LicensingPage() {
           </h2>
           <p className="text-sm text-muted mt-4 max-w-2xl leading-relaxed">
             Full masters with their 15 / 30 / 60 second cuts — hear the exact
-            audio that ships on a license. {WAVE1_STATS.noteProduction}
+            audio that ships on a license. Previews are downloadable for
+            internal pitching. {WAVE1_STATS.noteProduction}
           </p>
           <div className="grid lg:grid-cols-2 gap-6 mt-12">
             {WAVE1_AUDIO.map((t) => (
@@ -214,13 +216,35 @@ export default function LicensingPage() {
                     cuts={t.cuts}
                   />
                 </div>
+                <div className="px-5 pb-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line">
+                  <span className="text-[0.62rem] font-bold uppercase tracking-[0.18em] text-faint">
+                    Download previews
+                  </span>
+                  <a
+                    href={t.mp3}
+                    download
+                    className="text-xs font-semibold text-black border-b border-black hover:border-[#c8102e] hover:text-[#c8102e] transition-colors"
+                  >
+                    Master · MP3
+                  </a>
+                  {t.cuts.map((c) => (
+                    <a
+                      key={c.file}
+                      href={c.file}
+                      download
+                      className="text-xs font-semibold text-black border-b border-black hover:border-[#c8102e] hover:text-[#c8102e] transition-colors"
+                    >
+                      {c.label} · MP3
+                    </a>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
           <p className="text-xs text-faint mt-6 max-w-2xl leading-relaxed">
-            Previews streamed from the label catalog. Stems, alternate lengths
-            and loop edits delivered with each license — see the rate card
-            below or send a brief through the sync desk.
+            Previews are downloadable MP3s for internal pitching — the WAV
+            masters, stems and alternate lengths ship with the license. See
+            the rate card below or send a brief through the sync desk.
           </p>
         </div>
       </section>
@@ -265,10 +289,14 @@ export default function LicensingPage() {
                     <td className="text-xs whitespace-nowrap">
                       {t.statut === "pret" ? (
                         <span className="inline-block bg-black text-white font-bold uppercase tracking-[0.08em] px-2.5 py-1">
-                          Master prêt
+                          Master ready
                         </span>
                       ) : (
-                        <span className="text-faint">{t.vague.startsWith("Vague") ? "Wave " + t.vague.split(" — ")[0].split(" ")[1] : t.vague.split(" — ")[0]}</span>
+                        <span className="text-faint">
+                          {t.vague.startsWith("Vague")
+                            ? "Wave " + t.vague.split(" — ")[0].split(" ")[1] + " · " + t.vague.split(" — ")[1]
+                            : t.vague.split(" — ")[0]}
+                        </span>
                       )}
                     </td>
                   </tr>

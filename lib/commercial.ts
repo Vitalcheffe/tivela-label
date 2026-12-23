@@ -23,10 +23,10 @@ export const MARKET_INTEL: MarketPlatform[] = [
     canal: "Place de marché sync + musique d'ambiance",
     politique: "ouvert",
     detail:
-      "Application artiste ouverte — 3 titres suffisent pour candidater, licence non-exclusive perpétuelle, ~50 % de partage sur licences. Position ouverte au contenu AI (catalogue 1,2 M+ titres).",
-    action: "DOSSIER COMPLET PRÊT — 3 titres lofi masters rendus (soumission après autorisation).",
-    source: "radiosparx.com/alliance + audiosparx.com + niew.ai (table plateformes)",
-    verifie: "23 déc. 2026",
+      "Application artiste ouverte — 3 titres suffisent pour candidater (20 préférés pour un vendeur musique), licence non-exclusive perpétuelle et irrévocable, 40 % de la part du concédant sur les recettes brutes (corrigé le 23 déc. — l'hypothèse de ~50 % était fausse). Position ouverte au contenu assisté par IA sous garantie d'autorial humain + clause d'indemnisation.",
+    action: "DOSSIER COMPLET — 3 titres lofi prêts. SOUMISSION SUSPENDUE : 3 points d'éligibilité à arbitrer par le dirigeant (garantie d'autorial + perpétuité + économie 40 %). Voir TIVELA_v6_Revue_AudioSparx.docx.",
+    source: "radiosparx.com/music/module/alliance/infoAS.cfm + accord de licence intégral (articleDisplay.cfm), revérifiés le 23 déc. 2026",
+    verifie: "23 déc. 2026 (revérification v6)",
   },
   {
     nom: "DistroKid / RouteNote / UnitedMasters / LANDR",
@@ -156,17 +156,24 @@ export const LICENSING_CATALOG: CatalogTrack[] = [
   { id: "NOU-02", titre: "Medina Sunrise", artiste: "Nourbahja", ligne: "Électronique maghrébine", bpm: 88, tonalite: "Sol mineur", instrumentation: "Nay écho, nappes aube, percussion douce", moods: ["Aube", "Voyage", "Serein"], usages: ["Hôtellerie", "Tourisme patrimoine", "Spa / bien-être"], cuts: "30/60 + master 2:40", statut: "brief", vague: "Vague 2 — Q2 2027" },
 ];
 
-/* ---------- D. Dossier AudioSparx — 3 titres à soumettre (préparation interne) ---------- */
+/* ---------- D. Dossier AudioSparx — 3 titres à soumettre (préparation interne, v6) ---------- */
 
 export const AUDIOSPARX_DOSSIER = {
   cible: "AudioSparx / RadioSparx — Artist Alliance",
-  url: "radiosparx.com/alliance",
+  url: "radiosparx.com/music/module/alliance/infoAS.cfm",
+  accord: "radiosparx.com/music/module/artist/license/articleDisplay.cfm",
   titres: ["Rain on Tape", "Corner Café", "Night Bus Home"] as string[],
   pourquoi:
-    "Ligne lofi = la plus alignée avec RadioSparx (musique d'ambiance retail/hôtellerie). Instrumentaux purs = zéro risque vocal-AI, disclosure propre.",
-  exigences: "3 titres minimum · propriété/copyright détenu · qualité studio · metadata (BPM, tonalité, moods)",
-  statut: "DOSSIER COMPLET — 3 masters rendus + fiches metadata + cuts 15/30/60 (dossier local TIVELA_catalog/AudioSparx_dossier). Soumission en attente d'autorisation du dirigeant.",
-  note: "Licence non-exclusive perpétuelle, ~50 % de partage — compatible avec notre vente directe en parallèle.",
+    "Ligne lofi = alignement direct avec RadioSparx (ambience retail/hôtellerie). Instrumentaux purs = zéro risque vocal-AI. EMB-01 Glacier Letters volontairement écarté : flagship réservé à la vente directe (100 % de valeur).",
+  exigences: "3 titres minimum pour candidater (20 préférés) · WAV/AIFF · métadonnées (titre, description, mots-clés) · graphisme artiste approuvé · propriété/copyright conservé par l'artiste",
+  partage: "40 % des recettes brutes au concédant (60 % AudioSparx) — VÉRIFIÉ sur l'accord publié (l'ancienne hypothèse de ~50 % est corrigée)",
+  clausesAlerte: [
+    "Licence perpétuelle et irrévocable : retraits de titres « generally denied », distributions externes « forever prohibited »",
+    "Garantie : chaque enregistrement doit contenir « sufficient original human authorship » — clause d'indemnisation complète en cas de contestation",
+    "Paiement trimestriel, plancher 25 $, PayPal/Wise/Payoneer/crypto",
+  ],
+  statut: "DOSSIER COMPLET (3 masters + fiche métadonnées + cuts 15/30/60 + metadata.json). SOUMISSION SUSPENDUE — attend l'arbitrage explicite du dirigeant sur garantie d'autorial, perpétuité et économie du canal (priorité au direct B2B entre-temps).",
+  note: "Recommandation v6 : tenir la soumission jusqu'à validation humaine du panel d'écoute + décision sur E1/E2 ; corriger partout l'ancien chiffre ~50 %.",
 };
 
 /* ---------- E. Pipeline B2B — prospects réels compilés de sources publiques ---------- */
@@ -192,8 +199,8 @@ export const PIPELINE_B2B: Prospect[] = [
   { nom: "Bazart Agency", ville: "Casablanca", type: "Agence créative", pourquoi: "Films courts de marque — cues originaux en différenciation", canal: "lafabriquedunet.com (fiche agence)", source: "La Fabrique du Net 2026", valeurPremiere: "est. 200–500 $/licence", statut: "non-contacte", prochaine: "Après autorisation" },
   { nom: "DIGROW Group", ville: "Mohammédia", type: "Agence growth", pourquoi: "Vidéos publicitaires digitales", canal: "lafabriquedunet.com (fiche agence)", source: "La Fabrique du Net 2026", valeurPremiere: "est. 150–400 $/licence", statut: "non-contacte", prochaine: "Après autorisation" },
   // Production audiovisuelle & cinéma (sources : el25studio, Kompass, screenglobalproduction)
-  { nom: "EL 25 Studio (SARL)", ville: "Casablanca", type: "Production audiovisuelle", pourquoi: "500+ vidéos produites — musique sous licence pour chaque film", canal: "el25studio.ma", source: "el25studio.ma — guide production 2026", valeurPremiere: "est. 300–600 $/licence film", statut: "non-contacte", prochaine: "Après autorisation : offre catalogue + cut 15/30/60" },
-  { nom: "Klem Group", ville: "Casablanca", type: "Production & post", pourquoi: "A produit les campagnes ONMT « Tourism in action » — achète des cues tourisme", canal: "klemgroup.ma", source: "klemgroup.ma/work (campagne ONMT)", valeurPremiere: "est. 500–1 000 $/cue campagne", statut: "non-contacte", prochaine: "Priorité haute — alignement Nourbahja (ligne Maroc)" },
+  { nom: "EL 25 Studio (SARL)", ville: "Casablanca", type: "Production audiovisuelle", pourquoi: "500+ vidéos en 12 ans (films corporate, pubs, clips, contenus de marque) — clients Stellantis, Twin Center, Sortir au Maroc ; pôle sport/branding (Wydad, Kappa) — besoin récurrent de cues par film", canal: "el25studio.ma · annuaire Télécontact (tél. public) · LinkedIn", source: "el25studio.ma + telecontact.ma + LinkedIn (revérifiés 23 déc. 2026)", valeurPremiere: "est. 300–600 $/licence film · pack d'ouverture 300 $", statut: "dossier", prochaine: "PROPOSITION PERSONNALISÉE PRÊTE (TIVELA_v6_Proposition_EL25Studio.docx) — envoi après autorisation + validation panel d'écoute" },
+  { nom: "Klem Group", ville: "Casablanca (25 bd Mohamed Abdou)", type: "Groupe marketing & communication", pourquoi: "Groupe fondé 1976 (KLEM Casablanca/Alger, Mim Media, Initiative 360), « meilleure agence marocaine », campagnes ONMT tourisme — cues émotionnels premium par campagne", canal: "klemgroup.ma · LinkedIn (direction stratégie/client services)", source: "klemgroup.ma + LinkedIn + presse pro (revérifiés 23 déc. 2026)", valeurPremiere: "est. 500–1 000 $/cue campagne · framework annuel possible", statut: "dossier", prochaine: "PROPOSITION PERSONNALISÉE PRÊTE (TIVELA_v6_Proposition_KlemGroup.docx) — Embernorth d'abord, Nourbahja (Vague 2) en roadmap — envoi après autorisation" },
   { nom: "Morocco Film Production", ville: "Casablanca", type: "Production full-service", pourquoi: "Production pubs/films depuis 2009 — supervision music récurrente", canal: "Site officiel (via recherche)", source: "LinkedIn — Abdelhay Elanbassi, fondateur", valeurPremiere: "est. 500–1 500 $/placement", statut: "non-contacte", prochaine: "Après autorisation" },
   { nom: "Ozz Films", ville: "Marrakech", type: "Production cinéma/pub", pourquoi: "Production services & films — besoin cues originaux", canal: "screenglobalproduction.com (fiche)", source: "ScreenGlobalProduction — Marrakech", valeurPremiere: "est. 400–1 000 $/licence", statut: "non-contacte", prochaine: "Après autorisation" },
   { nom: "NOM Films", ville: "Casablanca", type: "Production audiovisuelle & photo", pourquoi: "Agence production audiovisuelle Casablancaisienne", canal: "Kompass Maroc (fiche)", source: "ma.kompass.com — production ciné", valeurPremiere: "est. 300–800 $/licence", statut: "non-contacte", prochaine: "Après autorisation" },
@@ -217,6 +224,36 @@ export const REVENUE_TRUTH = [
   { etat: "Encaissé (argent reçu)", valeur: "0 $", note: "Compteur de vérité — il ne bouge que sur preuve de paiement" },
 ];
 
+/* ---------- F2. Validation v6 — revue musicale + QC maîtrise (23 déc. 2026) ---------- */
+
+export const V6_VALIDATION = {
+  revue: {
+    verdicts: [
+      { id: "STB-01", titre: "Rain on Tape", note: "4/5", verdict: "solide, idiomatique, honnête — commercialisable en l'état pour usages de fond" },
+      { id: "STB-02", titre: "Corner Café", note: "4/5", verdict: "la mieux réalisée du lot pour son lane (ambience retail)" },
+      { id: "STB-04", titre: "Night Bus Home", note: "4/5", verdict: "intime, l'arc dynamique le plus vivant — podcast/éditorial confirmé" },
+      { id: "EMB-01", titre: "Glacier Letters", note: "4,5/5", verdict: "la plus originale — flagship premium réservé à la vente directe" },
+    ],
+    decision: "Ne PAS rendre 6 titres de plus pour grossir le catalogue : corriger les 2 réserves, faire valider par 3 auditeurs humains, puis engager la vente directe B2B.",
+    docs: "TIVELA_v6_Revue_Musicale.docx · TIVELA_v6_Fiche_Ecoute.docx · TIVELA_v6_Dossier_Droits.docx · TIVELA_v6_Revue_AudioSparx.docx (download/)",
+  },
+  qcMastering: [
+    { id: "STB-01", lufs: -16.9, lra: 0.9, tp: -7.0, corr: 0.8, sous500: "86 %", plus2k: "1,3 %" },
+    { id: "STB-02", lufs: -16.6, lra: 4.3, tp: -5.4, corr: 0.82, sous500: "87 %", plus2k: "1,2 %" },
+    { id: "STB-04", lufs: -16.4, lra: 13.0, tp: -6.3, corr: 0.77, sous500: "86 %", plus2k: "1,9 %" },
+    { id: "EMB-01", lufs: -16.8, lra: 9.6, tp: -5.7, corr: 0.62, sous500: "87 %", plus2k: "0,2 %" },
+  ],
+  ameliorations: [
+    "1 · Remontée de présence 2-6 kHz (+1,5 à +2 dB shelf) — à confirmer par A/B en panel d'écoute",
+    "2 · Cut 15 s d'EMB-01 : envisager la fenêtre LIFT plutôt que l'intro clairsemée",
+    "3 · Variante STB-04 sans sirène pour usage podcast strict",
+    "4 · Boucle 60 s seamless pour l'in-store (Vague suivante)",
+    "5 · Édits étendus 3 min+ à la demande client",
+    "6 · Diversification instrumentale Vague 2 (briefs Cassette Royale / Nourbahja déjà écrits)",
+  ],
+  protocoleEcoute: "Panel de 3 auditeurs (dirigeant + 2 externes), écoute en aveugle codes A/B/C/D/E, comparaison à 2 références commerciales, règle de sortie : moyenne ≥ 3,5/5 = Go externe ; tout critère ≤ 2 chez 2 auditeurs = blocage.",
+};
+
 /* ---------- G. Règles d'outreach (non-négociables) ---------- */
 
 export const OUTREACH_RULES = [
@@ -231,7 +268,7 @@ export const OUTREACH_RULES = [
 
 export const CLAIM_CHECK = [
   { claim: "Les bibliothèques stock traditionnelles rejettent la musique AI (2026)", verdict: "VÉRIFIÉ", preuve: "Pond5 help center (interdiction explicite) + dynamoi (rev. oct. 2026) + Soundstripe public anti-AI + Bandcamp janv. 2026" },
-  { claim: "AudioSparx accepte le contenu AI et paie ~50 %", verdict: "VÉRIFIÉ", preuve: "niew.ai (table) + radiosparx.com/alliance — splits confirmés sur la page alliance" },
+  { claim: "AudioSparx accepte le contenu AI et paie ~50 %", verdict: "CORRIGÉ (v6)", preuve: "Accord de licence officiel relu intégralement le 23 déc. 2026 : la part du concédant est 40 % des recettes brutes — l'ancienne fourchette ~50 % venait de sources secondaires. Position AI confirmée ouverte sous garantie d'autorial humain + indemnisation" },
   { claim: "Songtradr fermé aux dépôts self-serve", verdict: "VÉRIFIÉ", preuve: "support.songtradr.com + groupes pros (sept. 2026)" },
   { claim: "Sync indie film/documentaire 500–2 500 $/placement", verdict: "PARTIELLEMENT VÉRIFIÉ", preuve: "retours superviseurs + guides pros (2025-26) — fourchette US/EU, pas de donnée MENA dure" },
   { claim: "Licence directe B2B 25–500 $+", verdict: "VÉRIFIÉ", preuve: "niew.ai modèle revenus + dynamoi (50–200 $+) — convergence multi-sources" },

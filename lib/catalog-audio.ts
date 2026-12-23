@@ -1,8 +1,10 @@
 /* ================================================================== */
 /* TIVELA LABEL — WAVE 1 AUDIO (masters rendered 23 déc. 2026)        */
-/* Production chain: human-written composition scores (archived in   */
-/* label scripts, dated) rendered by the in-house synthesis engine —  */
+/* Production chain: locked human creative briefs (archived in label   */
+/* scripts, dated) rendered by the in-house synthesis engine —        */
 /* AI-assisted production, disclosed per label policy (DDEX).         */
+/* Rights: no third-party samples, no vocals; masters + publishing    */
+/* controlled 100% by the label — one-stop licensing.                 */
 /* ================================================================== */
 
 export interface AudioTrack {
@@ -100,5 +102,5 @@ export const WAVE1_STATS = {
   cuts: 12,
   lignes: ["Lofi & Chill (Static Bloom)", "Ambient & Cinematic (Embernorth)"],
   noteProduction:
-    "Composed note-by-note in the TIVELA songwriting room, rendered by the label's own production engine — 100% in-house, no third-party samples, one-stop masters + publishing.",
+    "Composed in-house under locked human creative briefs, rendered by the label's own production engine — no third-party samples, no vocals, one-stop masters + publishing, AI-assisted production disclosed.",
 };
