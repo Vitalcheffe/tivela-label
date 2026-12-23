@@ -24,7 +24,7 @@ export const MARKET_INTEL: MarketPlatform[] = [
     politique: "ouvert",
     detail:
       "Application artiste ouverte — 3 titres suffisent pour candidater, licence non-exclusive perpétuelle, ~50 % de partage sur licences. Position ouverte au contenu AI (catalogue 1,2 M+ titres).",
-    action: "CANDIDATURE À PRÉPARER — dossier 3 titres instrumentaux (voir queue de production).",
+    action: "DOSSIER COMPLET PRÊT — 3 titres lofi masters rendus (soumission après autorisation).",
     source: "radiosparx.com/alliance + audiosparx.com + niew.ai (table plateformes)",
     verifie: "23 déc. 2026",
   },
@@ -139,15 +139,15 @@ export interface CatalogTrack {
 
 export const LICENSING_CATALOG: CatalogTrack[] = [
   // --- Embernorth : Ambient & Cinematic (sync premium) ---
-  { id: "EMB-01", titre: "Glacier Letters", artiste: "Embernorth", ligne: "Ambient & Cinematic", bpm: 72, tonalite: "Ré mineur", instrumentation: "Piano feutré, nappes glaciales, swells lents", moods: ["Contemplatif", "Vaste", "Mélancolique lumineux"], usages: ["Documentaire paysage", "Film de marque premium", "Tech — lancement produit"], cuts: "15/30/60 + master 2:40", statut: "brief", vague: "Vague 1 — Q1 2027" },
+  { id: "EMB-01", titre: "Glacier Letters", artiste: "Embernorth", ligne: "Ambient & Cinematic", bpm: 72, tonalite: "Ré mineur", instrumentation: "Piano feutré, nappes glaciales, swells lents", moods: ["Contemplatif", "Vaste", "Mélancolique lumineux"], usages: ["Documentaire paysage", "Film de marque premium", "Tech — lancement produit"], cuts: "15/30/60 + master 2:40", statut: "pret", vague: "Vague 1 — Q1 2027" },
   { id: "EMB-02", titre: "Harbor Lights", artiste: "Embernorth", ligne: "Ambient & Cinematic", bpm: 84, tonalite: "La mineur", instrumentation: "Pads chauds, arpèges cristallins, basse ronde", moods: ["Chaleureux", "Ouverture", "Confiant"], usages: ["Film corporate", "Tourisme — aéroport/arrivée", "Gastronomie"], cuts: "15/30/60 + master 2:20", statut: "brief", vague: "Vague 1 — Q1 2027" },
   { id: "EMB-03", titre: "Slow Signal", artiste: "Embernorth", ligne: "Ambient & Cinematic", bpm: 66, tonalite: "Mi mineur", instrumentation: "Drone, textures radio, piano discret", moods: ["Patient", "Technologique", "Serein"], usages: ["Démo produit SaaS", "Installation / musée", "Podcast intro/outro"], cuts: "30/60 + master 3:00", statut: "brief", vague: "Vague 1 — Q1 2027" },
   { id: "EMB-04", titre: "White Season", artiste: "Embernorth", ligne: "Ambient & Cinematic", bpm: 90, tonalite: "Do majeur", instrumentation: "Cloches douces, nappes aériennes, respiration", moods: ["Épuré", "Hospitalier", "Lumineux"], usages: ["Hôtellerie — ambiance", "Tourisme montagne", "Bien-être"], cuts: "30/60 + master 2:30", statut: "brief", vague: "Vague 1 — Q1 2027" },
   // --- Static Bloom : Lofi & Chill (volume + in-store) ---
-  { id: "STB-01", titre: "Rain on Tape", artiste: "Static Bloom", ligne: "Lofi & Chill", bpm: 82, tonalite: "Fa majeur", instrumentation: "Boucles cassette, piano vinyl, pluie, swing léger", moods: ["Cosy", "Nostalgique", "Travail"], usages: ["Vlog lifestyle", "In-store retail", "Étude/focus"], cuts: "15/30/60 + master 2:30", statut: "brief", vague: "Vague 1 — Q1 2027" },
-  { id: "STB-02", titre: "Corner Café", artiste: "Static Bloom", ligne: "Lofi & Chill", bpm: 76, tonalite: "Si♭ majeur", instrumentation: "Rhodes, bruit de café, basse feutrée", moods: ["Matin", "Amical", "Détendu"], usages: ["Cafés / hôtels — ambiance", "Lifestyle social", "Playlists marque"], cuts: "30/60 + master 2:30", statut: "brief", vague: "Vague 1 — Q1 2027" },
+  { id: "STB-01", titre: "Rain on Tape", artiste: "Static Bloom", ligne: "Lofi & Chill", bpm: 82, tonalite: "Fa majeur", instrumentation: "Boucles cassette, piano vinyl, pluie, swing léger", moods: ["Cosy", "Nostalgique", "Travail"], usages: ["Vlog lifestyle", "In-store retail", "Étude/focus"], cuts: "15/30/60 + master 2:30", statut: "pret", vague: "Vague 1 — Q1 2027" },
+  { id: "STB-02", titre: "Corner Café", artiste: "Static Bloom", ligne: "Lofi & Chill", bpm: 76, tonalite: "Si♭ majeur", instrumentation: "Rhodes, bruit de café, basse feutrée", moods: ["Matin", "Amical", "Détendu"], usages: ["Cafés / hôtels — ambiance", "Lifestyle social", "Playlists marque"], cuts: "30/60 + master 2:30", statut: "pret", vague: "Vague 1 — Q1 2027" },
   { id: "STB-03", titre: "Golden Hour Loop", artiste: "Static Bloom", ligne: "Lofi & Chill", bpm: 80, tonalite: "Sol majeur", instrumentation: "Guitare douce, shaker, nappes dorées", moods: ["Soir doré", "Positive", "Bouclable"], usages: ["Social — fond vidéo", "Mode / retail", "UGC marques"], cuts: "15/30/60 + loop 60 s seamless", statut: "brief", vague: "Vague 1 — Q1 2027" },
-  { id: "STB-04", titre: "Night Bus Home", artiste: "Static Bloom", ligne: "Lofi & Chill", bpm: 68, tonalite: "Ré mineur", instrumentation: "Piano feutré, sub profond, field recording urbain", moods: ["Nocturne", "Intimiste", "Retour"], usages: ["Podcast", "Vlog nocturne", "Éditoriel"], cuts: "30/60 + master 2:40", statut: "brief", vague: "Vague 1 — Q1 2027" },
+  { id: "STB-04", titre: "Night Bus Home", artiste: "Static Bloom", ligne: "Lofi & Chill", bpm: 68, tonalite: "Ré mineur", instrumentation: "Piano feutré, sub profond, field recording urbain", moods: ["Nocturne", "Intimiste", "Retour"], usages: ["Podcast", "Vlog nocturne", "Éditoriel"], cuts: "30/60 + master 2:40", statut: "pret", vague: "Vague 1 — Q1 2027" },
   // --- Cassette Royale : Retro Grooves (gaming / sport / lancement) ---
   { id: "CAS-01", titre: "Electric Boulevard", artiste: "Cassette Royale", ligne: "Retro Grooves", bpm: 102, tonalite: "Mi mineur", instrumentation: "Synthwaves 80s, gated drums, slap bass", moods: ["Énergique", "Nostalgique moderne", "Déterminé"], usages: ["Gaming", "Sport rétro", "Lancement produit"], cuts: "15/30/60 + master 2:20", statut: "brief", vague: "Vague 2 — Q2 2027" },
   { id: "CAS-02", titre: "Arcade Safari", artiste: "Cassette Royale", ligne: "Retro Grooves", bpm: 96, tonalite: "La mineur", instrumentation: "FM arcade, groove funk, claps", moods: ["Ludique", "Vif", "Défi"], usages: ["Unboxing", "Esport", "Format court social"], cuts: "15/30 + master 2:00", statut: "brief", vague: "Vague 2 — Q2 2027" },
@@ -165,7 +165,7 @@ export const AUDIOSPARX_DOSSIER = {
   pourquoi:
     "Ligne lofi = la plus alignée avec RadioSparx (musique d'ambiance retail/hôtellerie). Instrumentaux purs = zéro risque vocal-AI, disclosure propre.",
   exigences: "3 titres minimum · propriété/copyright détenu · qualité studio · metadata (BPM, tonalité, moods)",
-  statut: "DOSSIER À MONTER — soumission en attente d'autorisation",
+  statut: "DOSSIER COMPLET — 3 masters rendus + fiches metadata + cuts 15/30/60 (dossier local TIVELA_catalog/AudioSparx_dossier). Soumission en attente d'autorisation du dirigeant.",
   note: "Licence non-exclusive perpétuelle, ~50 % de partage — compatible avec notre vente directe en parallèle.",
 };
 

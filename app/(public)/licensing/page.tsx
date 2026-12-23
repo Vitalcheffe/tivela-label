@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LICENSING_CATALOG, RATE_CARD } from "@/lib/commercial";
+import { WAVE1_AUDIO, WAVE1_STATS } from "@/lib/catalog-audio";
+import { AudioPlayer } from "@/components/audio-player";
 
 export const metadata: Metadata = {
   title: "Licensing & Sync",
@@ -31,6 +33,52 @@ const catalogs = [
     image: "/images/cassette-royale.jpg",
   },
 ];
+
+
+/* English display overlays for the bilingual catalog data (data stays French
+   for the label's internal console; buyers read English). */
+const EN_KEYS: Record<string, string> = {
+  "Ré mineur": "D min", "La mineur": "A min", "Mi mineur": "E min",
+  "Do majeur": "C maj", "Fa majeur": "F maj", "Sol majeur": "G maj",
+  "Sol mineur": "G min", "Si♭ majeur": "Bb maj",
+};
+const EN_MOODS: Record<string, string> = {
+  "Contemplatif": "Contemplative", "Vaste": "Vast", "Mélancolique lumineux": "Luminous melancholy",
+  "Chaleureux": "Warm", "Ouverture": "Open", "Confiant": "Confident",
+  "Patient": "Patient", "Technologique": "Technological", "Serein": "Serene",
+  "Épuré": "Pure", "Hospitalier": "Hospitable", "Lumineux": "Luminous",
+  "Cosy": "Cosy", "Nostalgique": "Nostalgic", "Travail": "Focus",
+  "Matin": "Morning", "Amical": "Friendly", "Détendu": "Relaxed",
+  "Soir doré": "Golden hour", "Positive": "Positive", "Bouclable": "Loopable",
+  "Nocturne": "Nocturnal", "Intimiste": "Intimate", "Retour": "Homecoming",
+  "Énergique": "Energetic", "Nostalgique moderne": "Modern nostalgia", "Déterminé": "Determined",
+  "Ludique": "Playful", "Vif": "Lively", "Défi": "Challenge",
+  "Nocturne urbain": "Urban night", "Fier": "Proud", "Moderne": "Modern",
+  "Aube": "Daybreak", "Voyage": "Travel",
+};
+const EN_LINES: Record<string, string> = {
+  "Ambient & Cinematic": "Ambient & Cinematic", "Lofi & Chill": "Lofi & Chill",
+  "Retro Grooves": "Retro Grooves", "Électronique maghrébine": "Maghrebi Electronic",
+};
+const EN_USAGES: Record<string, string> = {
+  "Documentaire paysage": "Landscape documentary", "Film de marque premium": "Premium brand film",
+  "Tech — lancement produit": "Tech — product launch", "Film corporate": "Corporate film",
+  "Tourisme — aéroport/arrivée": "Tourism — arrival", "Gastronomie": "Gastronomy",
+  "Démo produit SaaS": "SaaS product demo", "Installation / musée": "Installation / museum",
+  "Podcast intro/outro": "Podcast intro/outro", "Hôtellerie — ambiance": "Hospitality — ambience",
+  "Tourisme montagne": "Mountain tourism", "Bien-être": "Wellness",
+  "Vlog lifestyle": "Lifestyle vlog", "In-store retail": "In-store retail",
+  "Étude/focus": "Study / focus", "Cafés / hôtels — ambiance": "Cafés / hotels — ambience",
+  "Lifestyle social": "Lifestyle social", "Playlists marque": "Brand playlists",
+  "Social — fond vidéo": "Social — video bed", "Mode / retail": "Fashion / retail",
+  "UGC marques": "Brand UGC", "Podcast": "Podcast", "Vlog nocturne": "Night vlog",
+  "Éditoriel": "Editorial", "Gaming": "Gaming", "Sport rétro": "Retro sport",
+  "Lancement produit": "Product launch", "Unboxing": "Unboxing", "Esport": "Esports",
+  "Format court social": "Short-form social", "Tourisme Maroc": "Morocco tourism",
+  "OTT MENA": "MENA OTT", "Hôtellerie premium": "Premium hospitality",
+  "Hôtellerie": "Hospitality", "Tourisme patrimoine": "Heritage tourism",
+  "Spa / bien-être": "Spa / wellness",
+};
 
 const advantages = [
   {
@@ -130,6 +178,53 @@ export default function LicensingPage() {
         </div>
       </section>
 
+      {/* ---------- listen — wave 1 masters ---------- */}
+      <section className="hairline-t">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-16 py-24 lg:py-28">
+          <p className="eyebrow">Listen — Wave 1 Masters</p>
+          <h2 className="heading-lg fade-up mt-4 text-[clamp(1.9rem,3.6vw,2.9rem)]">
+            Four cues, delivered and clearable today.
+          </h2>
+          <p className="text-sm text-muted mt-4 max-w-2xl leading-relaxed">
+            Full masters with their 15 / 30 / 60 second cuts — hear the exact
+            audio that ships on a license. {WAVE1_STATS.noteProduction}
+          </p>
+          <div className="grid lg:grid-cols-2 gap-6 mt-12">
+            {WAVE1_AUDIO.map((t) => (
+              <div key={t.id} className="card p-0">
+                <div className="px-6 pt-6 pb-0 flex items-baseline justify-between gap-4">
+                  <div>
+                    <p className="eyebrow">{t.ligne}</p>
+                    <h3 className="text-[1.15rem] font-bold tracking-[-0.01em] mt-1.5">
+                      {t.titre}
+                      <span className="ml-2 text-sm font-normal text-muted">{t.artiste}</span>
+                    </h3>
+                    <p className="text-xs text-muted mt-2 leading-relaxed">{t.desc}</p>
+                  </div>
+                  <p className="text-xs text-faint font-mono shrink-0">
+                    {t.bpm} BPM · {t.tonalite}
+                  </p>
+                </div>
+                <div className="px-3 pb-3 pt-4">
+                  <AudioPlayer
+                    src={t.mp3}
+                    title={t.titre}
+                    artist={t.artiste}
+                    duration={t.duration}
+                    cuts={t.cuts}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-faint mt-6 max-w-2xl leading-relaxed">
+            Previews streamed from the label catalog. Stems, alternate lengths
+            and loop edits delivered with each license — see the rate card
+            below or send a brief through the sync desk.
+          </p>
+        </div>
+      </section>
+
       {/* ---------- track catalog ---------- */}
       <section className="hairline-t">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-16 py-24 lg:py-28">
@@ -140,7 +235,8 @@ export default function LicensingPage() {
           <p className="text-sm text-muted mt-4 max-w-2xl leading-relaxed">
             Every cue is briefed to the bar: BPM, key, instrumentation, moods
             and target usages. Each delivers 15s / 30s / 60s cuts plus master.
-            Pre-production briefs — masters land with Wave 1.
+            Four Wave 1 masters are rendered and audible above — the remaining
+            briefs land with the next production waves.
           </p>
           <div className="card overflow-x-auto mt-10">
             <table className="ops">
@@ -152,7 +248,7 @@ export default function LicensingPage() {
                   <th>BPM · Key</th>
                   <th>Moods</th>
                   <th>Target usages</th>
-                  <th>Cuts</th>
+                  <th>Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -161,12 +257,20 @@ export default function LicensingPage() {
                     <td className="text-faint font-mono text-xs">{t.id}</td>
                     <td className="text-black font-bold whitespace-nowrap">{t.titre}</td>
                     <td className="text-xs text-muted whitespace-nowrap">
-                      <span className="text-black font-semibold">{t.artiste}</span> · {t.ligne}
+                      <span className="text-black font-semibold">{t.artiste}</span> · {EN_LINES[t.ligne] ?? t.ligne}
                     </td>
-                    <td className="text-xs text-muted whitespace-nowrap">{t.bpm} · {t.tonalite}</td>
-                    <td className="text-xs text-muted">{t.moods.join(" / ")}</td>
-                    <td className="text-xs text-muted leading-relaxed max-w-[240px]">{t.usages.join(" · ")}</td>
-                    <td className="text-xs text-muted whitespace-nowrap">{t.cuts.split(" + master")[0]}</td>
+                    <td className="text-xs text-muted whitespace-nowrap">{t.bpm} · {EN_KEYS[t.tonalite] ?? t.tonalite}</td>
+                    <td className="text-xs text-muted">{t.moods.map((m) => EN_MOODS[m] ?? m).join(" / ")}</td>
+                    <td className="text-xs text-muted leading-relaxed max-w-[240px]">{t.usages.map((u) => EN_USAGES[u] ?? u).join(" · ")}</td>
+                    <td className="text-xs whitespace-nowrap">
+                      {t.statut === "pret" ? (
+                        <span className="inline-block bg-black text-white font-bold uppercase tracking-[0.08em] px-2.5 py-1">
+                          Master prêt
+                        </span>
+                      ) : (
+                        <span className="text-faint">{t.vague.startsWith("Vague") ? "Wave " + t.vague.split(" — ")[0].split(" ")[1] : t.vague.split(" — ")[0]}</span>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

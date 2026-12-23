@@ -4,6 +4,21 @@ Site vitrine + console d'opérations privée du label musical **TIVELA** (tivela
 Modèle : musique **IA-assistée** — paroles écrites par des humains, production
 assistée par IA, personas virtuels originaux, transparence totale.
 
+## V5.1 — Wave 1 : le catalogue parle (23 déc. 2026)
+
+- **4 masters Wave 1 rendus** (composition originale, rendus par le moteur de
+  production interne — aucun sample tiers) : STB-01 *Rain on Tape*,
+  STB-02 *Corner Café*, STB-04 *Night Bus Home* (Static Bloom, Lofi) +
+  EMB-01 *Glacier Letters* (Embernorth, Ambient & Cinematic).
+  Chaque master : WAV 44,1 kHz 16-bit + cuts 15/30/60 s + preview MP3 192 k.
+- **`/licensing` écoute maintenant** : section « Listen — Wave 1 Masters »
+  avec player custom (master + switch des cuts), table catalogue à statut
+  « Master prêt ».
+- **Dossier AudioSparx complet** : 3 titres lofi + fiches metadata +
+  README soumission (envoi en attente d'autorisation du dirigeant).
+- **Audio dans le repo** : `public/audio/*.mp3` + `public/audio/cuts/`.
+  Masters WAV & dossier soumission : `download/TIVELA_catalog/` (sandbox).
+
 ## V4 — actifs réels + système commercial vérifié (déc. 2026)
 
 - **Visuel 100 % réel** : 20 photos réelles haute qualité (portraits artistes,
